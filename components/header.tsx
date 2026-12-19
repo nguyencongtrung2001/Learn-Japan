@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useLanguage } from "./language-provider";
 import { LanguageSelector } from "./language-selector";
 import { ThemeToggle } from "./theme-toggle";
+import { ColorThemePicker } from "./color-theme-picker";
 import { AppLogo } from "./app-logo";
 
 export default function Header() {
@@ -30,11 +31,11 @@ export default function Header() {
             href="/"
             className="flex items-center gap-2.5 group shrink-0 select-none py-1"
             id="header-logo"
-            aria-label="NihonMochi Home"
+            aria-label="LingoMochi Home"
           >
             <AppLogo className="w-9 h-9 transition-transform duration-200 group-hover:scale-105" />
             <span className="text-[#1E2E4A] text-lg sm:text-xl font-extrabold tracking-tight">
-              Nihon<span className="text-[#0D6153]">Mochi</span>
+              Lingo<span className="text-[#0D6153]">Mochi</span>
             </span>
           </Link>
 
@@ -61,8 +62,9 @@ export default function Header() {
             })}
           </nav>
 
-          {/* Right actions: Language Selector + Theme Toggle + Mobile menu toggle */}
+          {/* Right actions: Color Picker + Language Selector + Theme Toggle + Mobile menu toggle */}
           <div className="flex items-center gap-2">
+            <ColorThemePicker />
             <LanguageSelector />
             <ThemeToggle />
 

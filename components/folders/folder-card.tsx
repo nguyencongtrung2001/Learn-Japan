@@ -2,70 +2,66 @@ import Link from "next/link";
 import { DeleteFolderButton } from "./delete-folder-button";
 import type { FolderWithCount } from "@/actions/folder-actions";
 
-const dateFormatter = new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" });
+const ICON_BG_CLASSES = [
+  "bg-[#FFF5D6]",
+  "bg-[#FCEAE2]",
+  "bg-[#E6F3FB]",
+  "bg-[#E4F1ED]",
+];
 
-/** Server Component — hiển thị thẻ thư mục theo Quizlet Minimalist style. */
-export function FolderCard({ folder }: { folder: FolderWithCount }) {
+const TOPIC_EMOJIS_JP = ["🌸", "🗣️", "⏰", "👨‍👩‍👧", "👕", "🍱", "🏠", "🚃", "🌿", "📚", "✨", "🎯"];
+const TOPIC_EMOJIS_EN = ["🎓", "🌍", "💻", "🩺", "💼", "✈️", "📚", "🎯", "🎧", "📝", "🌱", "⭐"];
+
+/** Thẻ chủ đề dạng dòng ngang mềm mại theo phong cách Soft UI / Pastel Flat */
+export function FolderCard({
+  folder,
+  index = 0,
+}: {
+  folder: FolderWithCount;
+  index?: number;
+}) {
   const href = `/folders/${folder.id}`;
   const isJapanese = folder.language !== "english";
+  const iconBg = ICON_BG_CLASSES[index % ICON_BG_CLASSES.length];
+  const emojiPool = isJapanese ? TOPIC_EMOJIS_JP : TOPIC_EMOJIS_EN;
+  const emoji = emojiPool[Math.abs(folder.id + index) % emojiPool.length];
 
   return (
-    <div className="group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-[#EAE4D7] bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0D6153]/30">
-      <Link href={href} className="relative z-10 mb-4 block flex-1">
-        <div className="flex items-start gap-3 mb-2">
-          <div
-            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-2xl transition-transform group-hover:scale-105 ${
-              isJapanese ? "bg-[#FCEAE2]" : "bg-[#E6F3FB]"
-            }`}
-          >
-            {isJapanese ? "🇯🇵" : "🇬🇧"}
-          </div>
-          <div className="min-w-0 flex-1 pt-0.5">
-            <h3 className="text-base sm:text-lg font-bold text-[#1E2E4A] transition-colors group-hover:text-[#0D6153] truncate">
-              {folder.name}
-            </h3>
-            <p className="text-xs font-medium text-[#5A6B6C]">
-              {dateFormatter.format(folder.createdAt)}
-            </p>
-          </div>
+    <div className="group flex items-center gap-3.5 sm:gap-4 rounded-[22px] border border-[#EAE4D7] bg-white p-3.5 sm:p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0D6153]/30">
+      <Link href={href} className="flex flex-1 min-w-0 items-center gap-3.5 sm:gap-4">
+        {/* Pastel rounded square icon */}
+        <div
+          className={`flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-[18px] text-2xl sm:text-3xl transition-transform duration-200 group-hover:scale-105 ${iconBg}`}
+        >
+          {emoji}
         </div>
 
-        {folder.description && (
-          <p className="mt-2 line-clamp-2 text-xs sm:text-sm leading-relaxed text-[#5A6B6C]">
-            {folder.description}
+        {/* Title & meta */}
+        <div className="min-w-0 flex-1">
+          <h3 className="truncate text-base sm:text-lg font-extrabold text-[#0D6153] leading-snug">
+            {folder.name}
+          </h3>
+          <p className="mt-0.5 text-xs sm:text-sm font-semibold text-[#5A6B6C]">
+            {folder.maxCards
+              ? `${folder.cardCount ?? 0}/${folder.maxCards} thẻ`
+              : `${folder.cardCount ?? 0} thẻ`}
+            {folder.learnedCount ? ` • ${folder.learnedCount} đã thuộc` : ""}
           </p>
-        )}
-
-        <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
-          <span
-            className={`rounded-full px-3 py-0.5 text-[11px] font-bold ${
-              isJapanese
-                ? "bg-[#FCEAE2] text-[#B84A32]"
-                : "bg-[#E6F3FB] text-[#0D6153]"
-            }`}
-          >
-            {isJapanese ? "Tiếng Nhật" : "Tiếng Anh"}
-          </span>
-          {folder.maxCards ? (
-            <span className="rounded-full bg-[#FFF5D6] px-3 py-0.5 text-[11px] font-bold text-[#1E2E4A]">
-              {folder.cardCount ?? 0}/{folder.maxCards} từ
-            </span>
-          ) : (
-            <span className="rounded-full bg-[#E4F1ED] px-3 py-0.5 text-[11px] font-bold text-[#0D6153]">
-              {folder.cardCount ?? 0} thẻ
-            </span>
-          )}
         </div>
       </Link>
 
-      <div className="relative z-10 flex items-center gap-2 border-t border-[#EAE4D7] pt-3.5 mt-auto">
+      {/* Right actions */}
+      <div className="flex items-center gap-1.5 shrink-0">
+        <div className="opacity-75 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+          <DeleteFolderButton folderId={folder.id} />
+        </div>
         <Link
           href={href}
-          className="flex-1 rounded-full bg-[#0D6153] py-2.5 text-center text-xs sm:text-sm font-bold text-white transition-all duration-200 hover:bg-[#0A4D42]"
+          aria-label={`Mở ${folder.name}`}
+          className="flex h-9 w-9 items-center justify-center rounded-full text-2xl font-bold text-[#1E2E4A]/50 transition-all group-hover:text-[#0D6153] group-hover:translate-x-0.5"
         >
-          Mở Thư Mục
+          ›
         </Link>
-        <DeleteFolderButton folderId={folder.id} />
       </div>
     </div>
   );

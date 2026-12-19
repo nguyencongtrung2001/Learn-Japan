@@ -124,9 +124,9 @@ export function FoldersGrid({ folders, language }: FoldersGridProps) {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredFolders.map((folder) => (
-            <FolderCard key={folder.id} folder={folder} />
+        <div className="flex flex-col gap-3">
+          {filteredFolders.map((folder, index) => (
+            <FolderCard key={folder.id} folder={folder} index={index} />
           ))}
         </div>
       )}

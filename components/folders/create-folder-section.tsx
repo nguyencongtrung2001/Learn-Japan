@@ -55,13 +55,13 @@ export function CreateFolderSection({
 
   return (
     <>
-      <div className="mb-6 flex justify-center">
+      <div className="flex justify-center">
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="group relative inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0D6153] px-7 py-3 text-sm sm:text-base font-bold text-white transition-all duration-200 hover:bg-[#0A4D42] active:scale-95"
+          className="group relative inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0D6153] px-7 py-3 text-sm sm:text-base font-bold text-white transition-all duration-200 hover:bg-[#0A4D42] active:scale-95 w-full sm:w-auto justify-center"
         >
-          <span>{open ? "✕ Đóng" : "＋ Tạo Thư Mục Mới"}</span>
+          <span>{open ? "✕ Đóng" : "＋ Tạo chủ đề mới"}</span>
         </button>
       </div>
 

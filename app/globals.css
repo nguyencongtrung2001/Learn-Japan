@@ -8,6 +8,11 @@
   --bg-cream: #FDF9F0;
   --primary-teal: #0D6153;
   --primary-teal-hover: #0A4D42;
+  --primary-bg: #0D6153;
+  --primary-hover-bg: #0A4D42;
+  --primary-soft: #E4F1ED;
+  --primary-on-color: #FFFFFF;
+  --primary-ring: rgba(13, 97, 83, 0.2);
   --text-dark: #1E2E4A;
   --text-muted: #5A6B6C;
 
@@ -262,17 +267,17 @@ body {
    REUSABLE SOFT UI / PASTEL FLAT UTILITIES
    ============================================================ */
 .btn-primary {
-  background-color: var(--primary-teal);
-  color: #FFFFFF;
+  background: var(--primary-bg);
+  color: var(--primary-on-color);
   border-radius: var(--radius-pill);
   padding: 14px 24px;
   font-weight: 700;
   border: none;
-  transition: background-color 0.2s ease, transform 0.15s ease;
+  transition: filter 0.2s ease, transform 0.15s ease, background 0.2s ease;
 }
 
 .btn-primary:hover {
-  background-color: var(--primary-teal-hover);
+  background: var(--primary-hover-bg);
   transform: translateY(-1px);
 }
 
@@ -293,6 +298,58 @@ body {
 
 .hero-pastel-gradient {
   background: linear-gradient(135deg, var(--hero-gradient-start) 0%, var(--hero-gradient-end) 100%);
+}
+
+/* ============================================================
+   DYNAMIC PRIMARY COLOR BRIDGE
+   All primary teal utilities dynamically reflect the user's
+   custom / blended color theme in real time.
+   ============================================================ */
+.bg-\[\#0D6153\] {
+  background: var(--primary-bg) !important;
+}
+
+.hover\:bg-\[\#0A4D42\]:hover,
+.hover\:bg-\[\#0D6153\]:hover {
+  background: var(--primary-hover-bg) !important;
+}
+
+.bg-\[\#0D6153\].text-white,
+.hover\:bg-\[\#0D6153\]:hover.hover\:text-white,
+.hover\:bg-\[\#0D6153\]:hover {
+  color: var(--primary-on-color);
+}
+
+.text-\[\#0D6153\] {
+  color: var(--primary-teal) !important;
+}
+
+.group:hover .group-hover\:text-\[\#0D6153\] {
+  color: var(--primary-teal) !important;
+}
+
+.border-\[\#0D6153\],
+.focus\:border-\[\#0D6153\]:focus {
+  border-color: var(--primary-teal) !important;
+}
+
+.ring-\[\#0D6153\] {
+  --tw-ring-color: var(--primary-teal) !important;
+}
+
+html:not(.dark) .bg-\[\#E4F1ED\] {
+  background-color: var(--primary-soft) !important;
+}
+
+html:not(.dark) .hover\:bg-\[\#E4F1ED\]:hover {
+  background-color: var(--primary-soft) !important;
+}
+
+.gradient-text {
+  background: var(--primary-bg) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
 }
 
 /* ============================================================

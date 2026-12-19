@@ -7,6 +7,7 @@ import { FoldersHeader } from "./folders-header";
 import { FolderLanguageTabs } from "./folder-language-tabs";
 import { CreateFolderSection } from "./create-folder-section";
 import { FoldersGrid } from "./folders-grid";
+import { MochiLaptopBannerSvg } from "@/components/home/pastel-illustrations";
 
 const STORAGE_KEY = "active_folder_language";
 
@@ -18,6 +19,9 @@ export function FoldersContainer({
   const router = useRouter();
   const searchParams = useSearchParams();
   const [, startTransition] = useTransition();
+
+  const [showSearch, setShowSearch] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
 
   // Validate URL param
   const urlLang = searchParams.get("lang");
@@ -35,10 +39,8 @@ export function FoldersContainer({
     return "japanese";
   });
 
-  // Effective language: URL query param has priority, otherwise local state
   const activeLanguage = validUrlLang ?? selectedLanguage;
 
-  // Handle switching language tab
   const handleSelectLanguage = (lang: "japanese" | "english") => {
     setSelectedLanguage(lang);
     try {
@@ -47,7 +49,6 @@ export function FoldersContainer({
       // ignore
     }
 
-    // Update URL query param smoothly without scrolling
     startTransition(() => {
       const params = new URLSearchParams(searchParams.toString());
       params.set("lang", lang);
@@ -64,7 +65,6 @@ export function FoldersContainer({
       if (folder.language === "english") {
         en.push(folder);
       } else {
-        // Default to japanese
         jp.push(folder);
       }
     }
@@ -74,11 +74,65 @@ export function FoldersContainer({
 
   const currentFolders = activeLanguage === "japanese" ? japaneseFolders : englishFolders;
 
-  return (
-    <div className="space-y-6">
-      <FoldersHeader />
+  const searchedFolders = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return currentFolders;
+    return currentFolders.filter(
+      (f) =>
+        f.name.toLowerCase().includes(q) ||
+        (f.description ?? "").toLowerCase().includes(q)
+    );
+  }, [currentFolders, searchQuery]);
 
-      {/* Bộ chuyển đổi phân tách rõ ràng Tiếng Nhật vs Tiếng Anh */}
+  const totalCardsInLang = useMemo(
+    () => currentFolders.reduce((sum, f) => sum + (f.cardCount ?? 0), 0),
+    [currentFolders]
+  );
+
+  const isJapanese = activeLanguage === "japanese";
+
+  return (
+    <div className="mx-auto max-w-2xl space-y-5">
+      {/* Top title "Lộ trình của bạn" + search toggle */}
+      <FoldersHeader
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        showSearch={showSearch}
+        onToggleSearch={() => {
+          setShowSearch((prev) => {
+            if (prev) setSearchQuery("");
+            return !prev;
+          });
+        }}
+      />
+
+      {/* Pastel Roadmap Hero Banner matching screenshot */}
+      <div
+        className="relative overflow-hidden rounded-[24px] p-5 sm:p-7 flex items-center justify-between gap-4"
+        style={{
+          background: isJapanese
+            ? "linear-gradient(135deg, #FCEAE2 0%, #D9F2EC 100%)"
+            : "linear-gradient(135deg, #DCF5ED 0%, #B8E3F6 100%)",
+        }}
+      >
+        <div className="relative z-10 min-w-0">
+          <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#5A6B6C]">
+            TỪ VỰNG
+          </p>
+          <h2 className="mt-0.5 text-2xl sm:text-4xl font-extrabold tracking-tight text-[#1E2E4A]">
+            {isJapanese ? "TIẾNG NHẬT" : "TIẾNG ANH"}
+          </h2>
+          <p className="mt-1.5 text-xs sm:text-sm font-bold text-[#5A6B6C]">
+            {currentFolders.length} chủ đề • {totalCardsInLang} thẻ
+          </p>
+        </div>
+
+        <div className="shrink-0">
+          <MochiLaptopBannerSvg className="w-28 h-24 sm:w-40 sm:h-32" />
+        </div>
+      </div>
+
+      {/* Bộ chuyển đổi Tiếng Nhật / Tiếng Anh */}
       <FolderLanguageTabs
         activeLanguage={activeLanguage}
         onSelectLanguage={handleSelectLanguage}
@@ -86,11 +140,11 @@ export function FoldersContainer({
         englishCount={englishFolders.length}
       />
 
-      {/* Khu vực tạo thư mục mới (đồng bộ ngôn ngữ theo tab đang mở) */}
+      {/* Nút & form tạo thư mục mới */}
       <CreateFolderSection defaultLanguage={activeLanguage} />
 
-      {/* Lưới hiển thị danh sách 3 cột độc lập theo ngôn ngữ */}
-      <FoldersGrid folders={currentFolders} language={activeLanguage} />
+      {/* Danh sách chủ đề dạng dòng ngang bo tròn giống ảnh mẫu */}
+      <FoldersGrid folders={searchedFolders} language={activeLanguage} />
     </div>
   );
 }

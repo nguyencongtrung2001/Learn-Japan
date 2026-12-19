@@ -14,8 +14,8 @@ export function FolderLanguageTabs({
   englishCount,
 }: FolderLanguageTabsProps) {
   return (
-    <div className="mx-auto mb-6 max-w-lg">
-      <div className="grid grid-cols-2 p-1.5 rounded-full bg-[#E4F1ED] gap-1.5">
+    <div className="mx-auto max-w-md">
+      <div className="grid grid-cols-2 p-1 rounded-full bg-[#E4F1ED] gap-1">
         {/* Tab Tiếng Nhật */}
         <button
           type="button"

@@ -21,7 +21,6 @@ export default async function HomePage() {
   const folders = foldersRes.success && foldersRes.data ? foldersRes.data : [];
   const totalStudying = folders.reduce((sum, f) => sum + (f.studyingCount ?? 0), 0);
   const featuredFolder = folders[0];
-  const previewFolders = folders.slice(0, 4);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-10 space-y-8">
@@ -182,60 +181,6 @@ export default async function HomePage() {
           </span>
         </Link>
       </section>
-
-      {/* ═══════ CHỦ ĐỀ CỦA BẠN (PREVIEW) ═══════ */}
-      {previewFolders.length > 0 && (
-        <section className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#1E2E4A]">
-              Chủ đề của bạn
-            </h2>
-            <Link
-              href="/folders"
-              className="rounded-full bg-[#E4F1ED] px-4 py-1.5 text-sm font-bold text-[#0D6153] hover:bg-[#0D6153] hover:text-white transition-colors"
-            >
-              Tất cả
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            {previewFolders.map((folder, index) => {
-              const iconBgClasses = [
-                "bg-[#FFF5D6]",
-                "bg-[#FCEAE2]",
-                "bg-[#E6F3FB]",
-                "bg-[#E4F1ED]",
-              ];
-              const iconBg = iconBgClasses[index % iconBgClasses.length];
-              return (
-                <Link
-                  key={folder.id}
-                  href={`/folders/${folder.id}`}
-                  className="group flex items-center gap-4 rounded-[22px] border border-[#EAE4D7] bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0D6153]/30"
-                >
-                  <div
-                    className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-2xl ${iconBg}`}
-                  >
-                    {folder.language === "english" ? "🇬🇧" : "🇯🇵"}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="truncate text-base font-bold text-[#1E2E4A] group-hover:text-[#0D6153] transition-colors">
-                      {folder.name}
-                    </h3>
-                    <p className="text-xs sm:text-sm font-medium text-[#5A6B6C]">
-                      {folder.cardCount ?? 0} thẻ
-                      {folder.learnedCount ? ` • ${folder.learnedCount} đã thuộc` : ""}
-                    </p>
-                  </div>
-                  <span className="text-xl font-bold text-[#1E2E4A]/40 transition-transform group-hover:translate-x-1">
-                    ›
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-      )}
     </div>
   );
 }
