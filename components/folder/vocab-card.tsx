@@ -1,5 +1,4 @@
 import { memo, useEffect, useRef, useState } from "react";
-import { growthIcon } from "@/lib/growth";
 import type { CardListItem } from "@/lib/card-utils";
 
 interface VocabCardProps {
@@ -121,10 +120,6 @@ function VocabCardBase({ card, isDue, onPlay, onDelete, onEdit, folderLanguage =
                 </span>
               )}
             </div>
-
-            <span className="vocab-card-v2__growth shrink-0" title={`Level ${card.growthLevel}`}>
-              {growthIcon(card.growthLevel)}
-            </span>
           </div>
 
           {/* 4. Nghĩa */}
@@ -180,9 +175,6 @@ function VocabCardBase({ card, isDue, onPlay, onDelete, onEdit, folderLanguage =
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="vocab-card-v2__growth" title={`Level ${card.growthLevel}`}>
-                {growthIcon(card.growthLevel)}
-              </span>
               <button
                 type="button"
                 onClick={(e) => {

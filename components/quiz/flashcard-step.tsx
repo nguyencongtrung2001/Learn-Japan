@@ -35,108 +35,131 @@ export function FlashcardStep({ card, onPlay, onNext }: FlashcardStepProps) {
     card.exampleMeaning
   );
 
+  const hasExtraInfo = Boolean(exampleSentence || exampleMeaning || card.definition);
+
   return (
-    <QuestionPanel feedback={null} className="mb-6 animate-fade-in border-t-white/10 p-6 sm:p-10">
-      <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-emerald via-indigo to-sakura opacity-60" />
-
-      {/* 1. Kana (kèm Kanji nếu khác và nút loa phát âm thanh) */}
-      <div className="mb-2 flex items-center justify-center gap-3 flex-wrap">
-        <span className="text-4xl sm:text-5xl font-black tracking-tight text-foreground">
-          {card.word}
-        </span>
-        {card.kanji && card.kanji !== card.word && (
-          <span
-            className="rounded-lg bg-sakura/15 px-3 py-1 text-lg sm:text-xl font-bold text-sakura-light border border-sakura/30 font-jp"
-            title="Chữ Hán (Kanji)"
+    <QuestionPanel
+      feedback={null}
+      className="animate-fade-in max-w-3xl border border-[#EAE4D7] bg-white p-5 sm:p-6 shadow-none"
+    >
+      {/* Top word section (no horizontal line bar above!) */}
+      <div className="mb-3 flex flex-col items-center">
+        {/* 1. Kana (kèm Kanji nếu khác và nút loa phát âm thanh) */}
+        <div className="mb-2 flex items-center justify-center gap-2.5 flex-wrap">
+          <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1E2E4A]">
+            {card.word}
+          </span>
+          {card.kanji && card.kanji !== card.word && (
+            <span
+              className="rounded-full bg-[#E4F1ED] px-3 py-1 text-base sm:text-lg font-bold text-[#0D6153] font-jp"
+              title="Chữ Hán (Kanji)"
+            >
+              {card.kanji}
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={() => onPlay(card.word)}
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#E6F3FB] text-[#0D6153] hover:bg-[#0D6153] hover:text-white transition-all cursor-pointer"
+            title="Nghe phát âm chuẩn"
+            aria-label="Nghe phát âm"
           >
-            {card.kanji}
-          </span>
-        )}
-        <button
-          type="button"
-          onClick={() => onPlay(card.word)}
-          className="p-2 rounded-2xl text-[#5A6B6C] hover:text-[#0D6153] hover:bg-surface-hover border border-border/60 transition-all cursor-pointer"
-          title="Nghe phát âm chuẩn"
-          aria-label="Nghe phát âm"
+            🔊
+          </button>
+        </div>
+
+        {/* 2 & 3. Loại từ & Romaji */}
+        <div className="flex items-center justify-center gap-2 flex-wrap mb-2">
+          {card.partOfSpeech && (
+            <span className="rounded-full bg-[#E4F1ED] px-3 py-0.5 text-[11px] sm:text-xs font-bold text-[#0D6153] uppercase tracking-wider">
+              {card.partOfSpeech}
+            </span>
+          )}
+          {romaji && (
+            <span className="inline-block rounded-full bg-[#FDF9F0] border border-[#EAE4D7] px-3 py-0.5 text-[11px] sm:text-xs font-mono font-semibold text-[#5A6B6C]">
+              /{romaji}/
+            </span>
+          )}
+        </div>
+
+        {/* 4. Nghĩa tiếng Việt */}
+        <div className="text-2xl sm:text-3xl font-extrabold text-[#1E2E4A] text-center">
+          {card.translation}
+        </div>
+      </div>
+
+      {/* Middle compact content: 2 columns when both image and text details exist */}
+      {(card.imageUrl || hasExtraInfo) && (
+        <div
+          className={`my-3 grid gap-3 items-center ${
+            card.imageUrl && hasExtraInfo ? "grid-cols-1 md:grid-cols-12" : "grid-cols-1"
+          }`}
         >
-          🔊
-        </button>
-      </div>
+          {/* 5. Hình ảnh */}
+          {card.imageUrl && (
+            <div
+              className={`flex flex-col items-center ${
+                hasExtraInfo ? "md:col-span-5" : ""
+              }`}
+            >
+              <div className="overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-[#FDF9F0] p-1.5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={card.imageUrl}
+                  alt={card.word}
+                  loading="lazy"
+                  decoding="async"
+                  className="max-h-36 sm:max-h-44 w-auto object-contain rounded-2xl"
+                />
+              </div>
+              <span className="mt-1 text-[10px] font-bold text-[#7F8E8F] uppercase tracking-wider">
+                🖼️ Hình ảnh minh họa
+              </span>
+            </div>
+          )}
 
-      {/* 2 & 3. Loại từ & Romaji */}
-      <div className="flex items-center justify-center gap-2 flex-wrap mb-4">
-        {card.partOfSpeech && (
-          <span className="rounded-full bg-indigo/15 border border-indigo/30 px-3.5 py-1 text-xs sm:text-sm font-bold text-indigo-light uppercase tracking-wider">
-            {card.partOfSpeech}
-          </span>
-        )}
-        {romaji && (
-          <span className="inline-block rounded-full bg-surface border border-border/80 px-3.5 py-1 text-xs sm:text-sm font-mono font-semibold text-foreground-dim">
-            /{romaji}/
-          </span>
-        )}
-      </div>
+          {/* Text details: Ví dụ, Dịch nghĩa, Ngữ cảnh */}
+          {hasExtraInfo && (
+            <div className={`space-y-2 text-left ${card.imageUrl ? "md:col-span-7" : ""}`}>
+              {/* 6. Ví dụ & 7. Dịch nghĩa */}
+              {(exampleSentence || exampleMeaning) && (
+                <div className="rounded-[18px] bg-[#E6F3FB] px-3.5 py-2.5 leading-snug">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#0D6153] mb-0.5 flex items-center gap-1">
+                    <span>💬</span> Ví dụ
+                  </div>
+                  {exampleSentence && (
+                    <p className="text-sm sm:text-base font-bold text-[#1E2E4A]">
+                      &quot;{exampleSentence}&quot;
+                    </p>
+                  )}
+                  {exampleMeaning && (
+                    <p className="mt-0.5 text-xs sm:text-sm text-[#5A6B6C] italic">
+                      {exampleMeaning}
+                    </p>
+                  )}
+                </div>
+              )}
 
-      {/* 4. Nghĩa tiếng Việt */}
-      <div className="mb-5 text-3xl sm:text-4xl font-extrabold text-foreground text-center">
-        {card.translation}
-      </div>
-
-      {/* 5. Hình ảnh */}
-      {card.imageUrl && (
-        <div className="mx-auto mb-6 flex flex-col items-center">
-          <div className="max-h-60 max-w-sm overflow-hidden rounded-2xl border-2 border-indigo/20 shadow-xs bg-surface/80 p-2">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={card.imageUrl}
-              alt={card.word}
-              loading="lazy"
-              decoding="async"
-              className="max-h-56 w-auto object-contain rounded-2xl"
-            />
-          </div>
-          <span className="mt-1.5 text-[11px] font-semibold text-foreground-dim uppercase tracking-wider">
-            🖼️ Hình ảnh minh họa
-          </span>
-        </div>
-      )}
-
-      {/* 6. Ví dụ */}
-      {exampleSentence && (
-        <div className="mb-3 rounded-2xl border border-indigo/25 bg-indigo/5 p-4 text-left leading-relaxed">
-          <div className="text-xs font-bold uppercase tracking-wider text-indigo-light mb-1 flex items-center gap-1.5">
-            <span>💬</span> Câu ví dụ thực tế
-          </div>
-          <p className="text-base font-semibold text-foreground">&quot;{exampleSentence}&quot;</p>
-        </div>
-      )}
-
-      {/* 7. Có dịch nghĩa */}
-      {exampleMeaning && (
-        <div className="mb-4 rounded-2xl border border-emerald/25 bg-emerald/5 p-4 text-left leading-relaxed">
-          <div className="text-xs font-bold uppercase tracking-wider text-emerald-light mb-1 flex items-center gap-1.5">
-            <span>📝</span> Có dịch nghĩa
-          </div>
-          <p className="text-sm sm:text-base text-foreground/90 italic">{exampleMeaning}</p>
-        </div>
-      )}
-
-      {/* 8. Ngữ cảnh & Sắc thái */}
-      {card.definition && (
-        <div className="mb-6 rounded-2xl border border-border/60 bg-surface/40 p-4 text-left text-sm text-foreground-muted sm:text-base leading-relaxed">
-          <div className="text-xs font-bold uppercase tracking-wider text-foreground-dim mb-1 flex items-center gap-1.5">
-            <span>💡</span> Ngữ cảnh &amp; Sắc thái
-          </div>
-          <p className="text-foreground">{card.definition}</p>
+              {/* 8. Ngữ cảnh & Sắc thái */}
+              {card.definition && (
+                <div className="rounded-[18px] bg-[#FFF5D6] px-3.5 py-2.5 text-xs sm:text-sm leading-snug">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#9A6A18] mb-0.5 flex items-center gap-1">
+                    <span>💡</span> Ngữ cảnh &amp; Sắc thái
+                  </div>
+                  <p className="text-[#1E2E4A] font-medium">{card.definition}</p>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       )}
 
       {/* 9. Loa phát âm thanh & Nút xác nhận tiếp tục */}
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+      <div className="mt-4 flex items-center gap-2.5">
         <button
           type="button"
           onClick={() => onPlay(card.word)}
-          className="group flex shrink-0 cursor-pointer items-center justify-center rounded-2xl border border-border bg-surface p-4 text-2xl transition-all hover:border-indigo/30 hover:bg-surface-hover"
+          className="group flex shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#E4F1ED] h-12 w-12 text-xl transition-all hover:bg-[#0D6153] hover:text-white"
           aria-label="Nghe phát âm"
           title="Nghe phát âm"
         >
@@ -145,7 +168,7 @@ export function FlashcardStep({ card, onPlay, onNext }: FlashcardStepProps) {
         <button
           type="button"
           onClick={onNext}
-          className="flex-1 cursor-pointer rounded-2xl bg-gradient-to-r from-emerald to-teal-500 py-4 text-lg font-bold text-white transition-all duration-300 hover:scale-[1.02] hover:shadow-xs hover:shadow-emerald/25 active:scale-[0.98]"
+          className="flex-1 cursor-pointer rounded-full bg-[#0D6153] py-3 text-sm sm:text-base font-bold text-white transition-all duration-200 hover:bg-[#0A4D42] active:scale-[0.98]"
         >
           ✅ Đã nhớ — Tiếp tục
         </button>
