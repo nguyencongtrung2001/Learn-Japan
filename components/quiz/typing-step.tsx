@@ -69,9 +69,9 @@ export function TypingStep({ card, feedback, onSubmit, onTimeout }: TypingStepPr
   const acceptableWords = splitAnswers(card.word);
 
   return (
-    <>
+    <div className="w-full max-w-xl space-y-3">
       {/* Thanh đếm ngược thời gian (Process lùi lại 20 giây cho đáp án viết) */}
-      <div className="mx-auto max-w-xl">
+      <div className="mx-auto w-full max-w-xl">
         <QuizTimerBar
           totalSeconds={20}
           isPaused={answered}
@@ -80,7 +80,7 @@ export function TypingStep({ card, feedback, onSubmit, onTimeout }: TypingStepPr
         />
       </div>
 
-      <QuestionPanel feedback={feedback} className="max-w-xl p-5 sm:p-8">
+      <QuestionPanel feedback={feedback} className="max-w-xl p-5 sm:p-7 shadow-none">
         {timedOut && (
           <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-rose/40 bg-rose/10 px-3 py-1 text-xs font-bold text-rose animate-bounce">
             <span>⏰ Hết thời gian viết đáp án (20s)!</span>
@@ -238,6 +238,6 @@ export function TypingStep({ card, feedback, onSubmit, onTimeout }: TypingStepPr
         </CorrectAnswer>
       )}
     </QuestionPanel>
-    </>
+    </div>
   );
 }

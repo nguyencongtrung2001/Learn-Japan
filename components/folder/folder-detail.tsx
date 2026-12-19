@@ -374,33 +374,6 @@ export default function FolderDetail({ folder: initialFolder, initialCards, serv
             </div>
           </div>
 
-          {/* Form Thêm Thẻ Từ Vựng */}
-          {showCardForm && (
-            <AddCardForm
-              folderLanguage={folder.language}
-              onSubmit={handleCreate}
-              onClose={() => setShowCardForm(false)}
-            />
-          )}
-
-          {/* Form Nhập Nhanh Từ Vựng - Nằm ở trên grid list card thẻ từ vựng */}
-          {showBulkImport && (
-            <BulkImport
-              folderLanguage={folder.language}
-              onImport={handleImport}
-              onClose={() => setShowBulkImport(false)}
-            />
-          )}
-
-          {/* Bảng Đồng Bộ Google Sheet */}
-          {showSheetSync && (
-            <GoogleSheetSyncPanel
-              folder={folder}
-              onClose={() => setShowSheetSync(false)}
-              onSyncSuccess={handleSyncSuccess}
-            />
-          )}
-
           <CardsHeader
             count={cards.length}
             onToggleAddCard={() => {
@@ -464,6 +437,69 @@ export default function FolderDetail({ folder: initialFolder, initialCards, serv
           )}
         </main>
       </div>
+
+      {/* Modal Thêm Thẻ Từ Vựng (nằm đè lên giao diện) */}
+      {showCardForm && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1E2E4A]/40 backdrop-blur-xs animate-fade-in"
+          onClick={() => setShowCardForm(false)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-[26px]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <AddCardForm
+              folderLanguage={folder.language}
+              onSubmit={handleCreate}
+              onClose={() => setShowCardForm(false)}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Modal Nhập File Excel / Nhập Nhanh (nằm đè lên giao diện) */}
+      {showBulkImport && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1E2E4A]/40 backdrop-blur-xs animate-fade-in"
+          onClick={() => setShowBulkImport(false)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            className="w-full max-w-4xl max-h-[90dvh] overflow-y-auto rounded-[26px]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <BulkImport
+              folderLanguage={folder.language}
+              onImport={handleImport}
+              onClose={() => setShowBulkImport(false)}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Modal Đồng Bộ Google Sheet (nằm đè lên giao diện) */}
+      {showSheetSync && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1E2E4A]/40 backdrop-blur-xs animate-fade-in"
+          onClick={() => setShowSheetSync(false)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-[26px]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <GoogleSheetSyncPanel
+              folder={folder}
+              onClose={() => setShowSheetSync(false)}
+              onSyncSuccess={handleSyncSuccess}
+            />
+          </div>
+        </div>
+      )}
 
       {/* Modal chỉnh sửa thẻ từ vựng */}
       <EditCardModal

@@ -5,7 +5,6 @@ import type { Card } from "@/db/schema";
 import { QuizSelectMode } from "./quiz-select-mode";
 import { QuizResults } from "./quiz-results";
 import { QuizTopBar } from "./quiz-top-bar";
-import { LevelBadge } from "./level-badge";
 import { FlashcardStep } from "./flashcard-step";
 import { ChoiceStep } from "./choice-step";
 import { TypingStep } from "./typing-step";
@@ -68,11 +67,10 @@ export default function QuizSession({
           reviewPosition={quiz.reviewPosition}
           onExit={quiz.exit}
         />
-        <LevelBadge levelType={currentItem.levelType} isRetry={currentItem.isRetry} />
       </div>
 
       {/* key={uid}: mỗi câu hỏi mount mới → ô nhập tự reset & autoFocus */}
-      <div className="flex min-h-0 flex-1 items-center justify-center">
+      <div className="flex min-h-0 flex-1 flex-col items-center justify-center w-full">
         {currentItem.levelType === "flashcard" && (
           <FlashcardStep key={currentItem.uid} card={card} onPlay={quiz.playAudio} onNext={quiz.continueFlashcard} />
         )}

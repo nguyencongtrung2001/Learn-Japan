@@ -36,9 +36,9 @@ export function ChoiceStep({
   }, [answered, onTimeout]);
 
   return (
-    <>
+    <div className="w-full max-w-2xl space-y-4">
       {/* Thanh đếm ngược thời gian (Process lùi lại 8 giây) */}
-      <div className="mx-auto max-w-md sm:max-w-lg">
+      <div className="mx-auto w-full max-w-lg">
         <QuizTimerBar
           totalSeconds={8}
           isPaused={answered}
@@ -47,7 +47,7 @@ export function ChoiceStep({
         />
       </div>
 
-      <QuestionPanel feedback={feedback} className="mb-8 p-8 sm:p-12">
+      <QuestionPanel feedback={feedback} className="max-w-lg p-7 sm:p-10 shadow-none">
         {timedOut && (
           <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-rose/40 bg-rose/10 px-3 py-1 text-xs font-bold text-rose animate-bounce">
             <span>⏰ Hết thời gian trả lời (8s)!</span>
@@ -59,15 +59,15 @@ export function ChoiceStep({
             <button
               type="button"
               onClick={() => onPlay(card.word)}
-              className="flex h-24 w-24 cursor-pointer items-center justify-center rounded-full bg-indigo/10 text-5xl text-indigo-light shadow-lg transition-all hover:scale-105 hover:bg-indigo/20 active:scale-95"
+              className="flex h-20 w-20 cursor-pointer items-center justify-center rounded-full bg-[#E6F3FB] text-4xl text-[#0D6153] transition-all hover:scale-105 hover:bg-[#0D6153] hover:text-white active:scale-95"
               aria-label="Nghe phát âm"
             >
               🔊
             </button>
-            <p className="mt-6 text-sm font-medium text-foreground-muted sm:text-base">Nghe và chọn đáp án đúng</p>
+            <p className="mt-4 text-sm font-medium text-[#5A6B6C] sm:text-base">Nghe và chọn đáp án đúng</p>
           </div>
         ) : (
-          <div className="text-3xl font-extrabold tracking-tight sm:text-5xl">
+          <div className="text-3xl font-extrabold tracking-tight text-[#1E2E4A] sm:text-4xl">
             {item.levelType === "abcd-en-vn" ? card.word : card.translation}
           </div>
         )}
@@ -75,7 +75,7 @@ export function ChoiceStep({
         {feedback === "incorrect" && <CorrectAnswer>{correctAnswer}</CorrectAnswer>}
       </QuestionPanel>
 
-      <div className="mx-auto grid max-w-2xl grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+      <div className="mx-auto grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-2">
         {item.options?.map((opt) => (
           <OptionButton
             key={opt}
@@ -86,7 +86,7 @@ export function ChoiceStep({
           />
         ))}
       </div>
-    </>
+    </div>
   );
 }
 
