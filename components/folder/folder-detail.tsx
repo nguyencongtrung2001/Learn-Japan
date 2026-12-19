@@ -10,6 +10,7 @@ import type { Folder } from "@/db/schema";
 import BulkImport from "@/components/bulk-import";
 import { FolderInfoCard } from "./folder-info-card";
 import { GoogleSheetSyncPanel } from "./google-sheet-sync-panel";
+import { MochiLaptopBannerSvg } from "@/components/home/pastel-illustrations";
 
 import { QuizActions } from "./quiz-actions";
 import { FolderEditForm } from "./folder-edit-form";
@@ -344,7 +345,35 @@ export default function FolderDetail({ folder: initialFolder, initialCards, serv
         </aside>
 
         {/* ═══════ DANH SÁCH THẺ ═══════ */}
-        <main className="min-w-0 flex-1">
+        <main className="min-w-0 flex-1 space-y-5">
+          {/* Cheerful pastel cartoon banner */}
+          <div
+            className="flex items-center justify-between gap-4 rounded-[24px] px-5 py-4 sm:px-6 sm:py-5"
+            style={{
+              background:
+                folder.language === "japanese"
+                  ? "linear-gradient(135deg, #FCEAE2 0%, #FFF5D6 55%, #E4F1ED 100%)"
+                  : "linear-gradient(135deg, #E6F3FB 0%, #E4F1ED 55%, #FFF5D6 100%)",
+            }}
+          >
+            <div className="min-w-0">
+              <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#0D6153]">
+                {folder.language === "japanese" ? "Góc học tiếng Nhật" : "Góc học tiếng Anh"}
+              </p>
+              <h2 className="mt-0.5 text-lg sm:text-2xl font-extrabold text-[#1E2E4A] truncate">
+                Cùng ôn &ldquo;{folder.name}&rdquo; nào!
+              </h2>
+              <p className="mt-1 text-xs sm:text-sm font-medium text-[#5A6B6C]">
+                {cards.length > 0
+                  ? `${learnedCount} từ đã thuộc • ${dueCount} từ cần ôn lại`
+                  : "Thêm thẻ mới để bắt đầu hành trình học nhé"}
+              </p>
+            </div>
+            <div className="hidden sm:block shrink-0 animate-float">
+              <MochiLaptopBannerSvg className="w-28 h-24 md:w-32 md:h-26" />
+            </div>
+          </div>
+
           {/* Form Thêm Thẻ Từ Vựng */}
           {showCardForm && (
             <AddCardForm

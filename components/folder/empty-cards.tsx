@@ -1,3 +1,5 @@
+import { MochiLaptopBannerSvg } from "@/components/home/pastel-illustrations";
+
 interface EmptyCardsProps {
   onAddCard?: () => void;
   onBulkImport?: () => void;
@@ -6,11 +8,18 @@ interface EmptyCardsProps {
 
 export function EmptyCards({ onAddCard, onBulkImport, onSheetSync }: EmptyCardsProps = {}) {
   return (
-    <div className="rounded-[24px] border-2 border-dashed border-[#EAE4D7] bg-white py-16 px-4 text-center">
-      <div className="mb-3 text-4xl">📭</div>
-      <p className="mb-1 text-base font-extrabold text-[#1E2E4A]">Thư mục đang trống</p>
-      <p className="mb-6 text-xs sm:text-sm text-[#5A6B6C]">
-        Bấm &quot;Thêm Thẻ Mới&quot;, &quot;Nhập từ file Excel&quot; hoặc &quot;Đồng bộ Google Sheet&quot; để tạo từ vựng.
+    <div
+      className="rounded-[24px] p-10 sm:p-14 text-center"
+      style={{
+        background: "linear-gradient(135deg, #FFF5D6 0%, #FCEAE2 55%, #E6F3FB 100%)",
+      }}
+    >
+      <div className="mb-3 flex justify-center animate-float">
+        <MochiLaptopBannerSvg className="w-36 h-30 sm:w-44 sm:h-36" />
+      </div>
+      <p className="mb-1 text-lg font-extrabold text-[#1E2E4A]">Thư mục đang trống</p>
+      <p className="mx-auto mb-6 max-w-md text-xs sm:text-sm font-medium text-[#5A6B6C]">
+        Bấm &quot;Thêm Thẻ Mới&quot;, &quot;Nhập từ file Excel&quot; hoặc &quot;Đồng bộ Google Sheet&quot; để cùng Mochi thêm từ vựng nhé!
       </p>
       {(onAddCard || onBulkImport || onSheetSync) && (
         <div className="flex flex-wrap items-center justify-center gap-3">
@@ -18,7 +27,7 @@ export function EmptyCards({ onAddCard, onBulkImport, onSheetSync }: EmptyCardsP
             <button
               type="button"
               onClick={onAddCard}
-              className="cursor-pointer rounded-full bg-white border border-[#EAE4D7] px-5 py-2.5 text-xs sm:text-sm font-bold text-[#1E2E4A] hover:bg-[#E4F1ED] transition-all"
+              className="cursor-pointer rounded-full bg-white px-5 py-2.5 text-xs sm:text-sm font-bold text-[#1E2E4A] hover:bg-[#E4F1ED] transition-all"
             >
               ＋ Thêm Thẻ Mới
             </button>

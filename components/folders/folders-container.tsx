@@ -92,59 +92,66 @@ export function FoldersContainer({
   const isJapanese = activeLanguage === "japanese";
 
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
-      {/* Top title "Lộ trình của bạn" + search toggle */}
-      <FoldersHeader
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        showSearch={showSearch}
-        onToggleSearch={() => {
-          setShowSearch((prev) => {
-            if (prev) setSearchQuery("");
-            return !prev;
-          });
-        }}
-      />
+    <div className="mx-auto max-w-6xl">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        {/* ══════ CỘT TRÁI: TIÊU ĐỀ, BANNER, TABS & TẠO CHỦ ĐỀ ══════ */}
+        <aside className="lg:col-span-5 xl:col-span-4 space-y-5 lg:sticky lg:top-20">
+          {/* Top title "Lộ trình của bạn" + search toggle */}
+          <FoldersHeader
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            showSearch={showSearch}
+            onToggleSearch={() => {
+              setShowSearch((prev) => {
+                if (prev) setSearchQuery("");
+                return !prev;
+              });
+            }}
+          />
 
-      {/* Pastel Roadmap Hero Banner matching screenshot */}
-      <div
-        className="relative overflow-hidden rounded-[24px] p-5 sm:p-7 flex items-center justify-between gap-4"
-        style={{
-          background: isJapanese
-            ? "linear-gradient(135deg, #FCEAE2 0%, #D9F2EC 100%)"
-            : "linear-gradient(135deg, #DCF5ED 0%, #B8E3F6 100%)",
-        }}
-      >
-        <div className="relative z-10 min-w-0">
-          <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#5A6B6C]">
-            TỪ VỰNG
-          </p>
-          <h2 className="mt-0.5 text-2xl sm:text-4xl font-extrabold tracking-tight text-[#1E2E4A]">
-            {isJapanese ? "TIẾNG NHẬT" : "TIẾNG ANH"}
-          </h2>
-          <p className="mt-1.5 text-xs sm:text-sm font-bold text-[#5A6B6C]">
-            {currentFolders.length} chủ đề • {totalCardsInLang} thẻ
-          </p>
-        </div>
+          {/* Pastel Roadmap Hero Banner */}
+          <div
+            className="relative overflow-hidden rounded-[24px] p-5 sm:p-6 flex items-center justify-between gap-3"
+            style={{
+              background: isJapanese
+                ? "linear-gradient(135deg, #FCEAE2 0%, #D9F2EC 100%)"
+                : "linear-gradient(135deg, #DCF5ED 0%, #B8E3F6 100%)",
+            }}
+          >
+            <div className="relative z-10 min-w-0">
+              <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#5A6B6C]">
+                TỪ VỰNG
+              </p>
+              <h2 className="mt-0.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E2E4A]">
+                {isJapanese ? "TIẾNG NHẬT" : "TIẾNG ANH"}
+              </h2>
+              <p className="mt-1.5 text-xs sm:text-sm font-bold text-[#5A6B6C]">
+                {currentFolders.length} chủ đề • {totalCardsInLang} thẻ
+              </p>
+            </div>
 
-        <div className="shrink-0">
-          <MochiLaptopBannerSvg className="w-28 h-24 sm:w-40 sm:h-32" />
-        </div>
+            <div className="shrink-0 animate-float">
+              <MochiLaptopBannerSvg className="w-28 h-24 sm:w-32 sm:h-28" />
+            </div>
+          </div>
+
+          {/* Bộ chuyển đổi Tiếng Nhật / Tiếng Anh */}
+          <FolderLanguageTabs
+            activeLanguage={activeLanguage}
+            onSelectLanguage={handleSelectLanguage}
+            japaneseCount={japaneseFolders.length}
+            englishCount={englishFolders.length}
+          />
+
+          {/* Nút mở modal tạo chủ đề mới */}
+          <CreateFolderSection defaultLanguage={activeLanguage} />
+        </aside>
+
+        {/* ══════ CỘT PHẢI: DANH SÁCH THƯ MỤC / CHỦ ĐỀ ══════ */}
+        <section className="lg:col-span-7 xl:col-span-8 min-w-0">
+          <FoldersGrid folders={searchedFolders} language={activeLanguage} />
+        </section>
       </div>
-
-      {/* Bộ chuyển đổi Tiếng Nhật / Tiếng Anh */}
-      <FolderLanguageTabs
-        activeLanguage={activeLanguage}
-        onSelectLanguage={handleSelectLanguage}
-        japaneseCount={japaneseFolders.length}
-        englishCount={englishFolders.length}
-      />
-
-      {/* Nút & form tạo thư mục mới */}
-      <CreateFolderSection defaultLanguage={activeLanguage} />
-
-      {/* Danh sách chủ đề dạng dòng ngang bo tròn giống ảnh mẫu */}
-      <FoldersGrid folders={searchedFolders} language={activeLanguage} />
     </div>
   );
 }
