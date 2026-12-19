@@ -7,50 +7,61 @@ const dateFormatter = new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_
 /** Server Component — hiển thị thẻ thư mục theo Quizlet Minimalist style. */
 export function FolderCard({ folder }: { folder: FolderWithCount }) {
   const href = `/folders/${folder.id}`;
+  const isJapanese = folder.language !== "english";
 
   return (
-    <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#E2E4E9] bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#D1D5DB] hover:shadow-lg">
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-[#EAE4D7] bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0D6153]/30">
       <Link href={href} className="relative z-10 mb-4 block flex-1">
-        <h3 className="flex items-center gap-2 text-lg font-bold text-[#1A1D28] transition-colors group-hover:text-[#4255FF] mb-1.5">
-          <span className="text-xl transition-transform group-hover:scale-110 shrink-0">📁</span>
-          <span className="truncate">{folder.name}</span>
-        </h3>
+        <div className="flex items-start gap-3 mb-2">
+          <div
+            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-2xl transition-transform group-hover:scale-105 ${
+              isJapanese ? "bg-[#FCEAE2]" : "bg-[#E6F3FB]"
+            }`}
+          >
+            {isJapanese ? "🇯🇵" : "🇬🇧"}
+          </div>
+          <div className="min-w-0 flex-1 pt-0.5">
+            <h3 className="text-base sm:text-lg font-bold text-[#1E2E4A] transition-colors group-hover:text-[#0D6153] truncate">
+              {folder.name}
+            </h3>
+            <p className="text-xs font-medium text-[#5A6B6C]">
+              {dateFormatter.format(folder.createdAt)}
+            </p>
+          </div>
+        </div>
 
         {folder.description && (
-          <p className="mt-1 line-clamp-2 text-xs sm:text-sm leading-relaxed text-[#586380]">
+          <p className="mt-2 line-clamp-2 text-xs sm:text-sm leading-relaxed text-[#5A6B6C]">
             {folder.description}
           </p>
         )}
 
         <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
-          {folder.language === "japanese" ? (
-            <span className="rounded-lg bg-red-50 border border-red-200 px-2 py-0.5 text-[11px] font-bold text-red-600">
-              🇯🇵 Tiếng Nhật
-            </span>
-          ) : (
-            <span className="rounded-lg bg-blue-50 border border-blue-200 px-2 py-0.5 text-[11px] font-bold text-[#4255FF]">
-              🇬🇧 Tiếng Anh
-            </span>
-          )}
-          <span className="inline-block rounded-lg bg-[#F6F7FB] border border-[#E2E4E9] px-2 py-0.5 text-[11px] font-medium text-[#586380]">
-            {dateFormatter.format(folder.createdAt)}
+          <span
+            className={`rounded-full px-3 py-0.5 text-[11px] font-bold ${
+              isJapanese
+                ? "bg-[#FCEAE2] text-[#B84A32]"
+                : "bg-[#E6F3FB] text-[#0D6153]"
+            }`}
+          >
+            {isJapanese ? "Tiếng Nhật" : "Tiếng Anh"}
           </span>
           {folder.maxCards ? (
-            <span className="rounded-lg bg-amber-50 border border-amber-200 px-2 py-0.5 text-[11px] font-bold text-amber-600">
+            <span className="rounded-full bg-[#FFF5D6] px-3 py-0.5 text-[11px] font-bold text-[#1E2E4A]">
               {folder.cardCount ?? 0}/{folder.maxCards} từ
             </span>
           ) : (
-            <span className="rounded-lg bg-[#F6F7FB] border border-[#E2E4E9] px-2 py-0.5 text-[11px] font-medium text-[#586380]">
+            <span className="rounded-full bg-[#E4F1ED] px-3 py-0.5 text-[11px] font-bold text-[#0D6153]">
               {folder.cardCount ?? 0} thẻ
             </span>
           )}
         </div>
       </Link>
 
-      <div className="relative z-10 flex items-center gap-2 border-t border-[#E2E4E9] pt-3 mt-auto">
+      <div className="relative z-10 flex items-center gap-2 border-t border-[#EAE4D7] pt-3.5 mt-auto">
         <Link
           href={href}
-          className="flex-1 rounded-xl bg-[#4255FF] py-2 text-center text-xs sm:text-sm font-bold text-white transition-all duration-200 hover:bg-[#3344DD] shadow-xs"
+          className="flex-1 rounded-full bg-[#0D6153] py-2.5 text-center text-xs sm:text-sm font-bold text-white transition-all duration-200 hover:bg-[#0A4D42]"
         >
           Mở Thư Mục
         </Link>

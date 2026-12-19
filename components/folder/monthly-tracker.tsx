@@ -91,53 +91,53 @@ export function MonthlyTracker() {
       {/* ─── Cột bên trái: Theo dõi học tập & Thống kê ─── */}
       <div className="w-full lg:w-[320px] xl:w-[360px] shrink-0 space-y-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1A1D28] flex items-center gap-2">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1E2E4A] flex items-center gap-2">
             <span>📅</span>
             <span>Theo dõi học tập</span>
           </h1>
-          <p className="text-xs sm:text-sm text-[#586380] mt-1">
+          <p className="text-xs sm:text-sm text-[#5A6B6C] mt-1 font-medium">
             Ghi nhận tiến độ học và duy trì chuỗi ngày rèn luyện.
           </p>
         </div>
 
         {/* 2 thẻ thống kê: Ngày đã học & Ngày còn lại */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
-          <div className="rounded-2xl border border-[#E2E4E9] bg-white p-5 text-center shadow-xs">
-            <p className="text-3xl sm:text-4xl font-extrabold text-[#23B26D]">{monthStreakCount}</p>
-            <p className="text-sm font-bold text-[#1A1D28] mt-1">
+          <div className="rounded-[22px] bg-[#E4F1ED] p-5 text-center">
+            <p className="text-3xl sm:text-4xl font-extrabold text-[#0D6153]">{monthStreakCount}</p>
+            <p className="text-sm font-bold text-[#1E2E4A] mt-1">
               Ngày đã học tháng này
             </p>
-            <p className="text-xs text-[#586380] mt-0.5">
+            <p className="text-xs font-medium text-[#5A6B6C] mt-0.5">
               Tổng cộng: {totalStreakCount} ngày
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#E2E4E9] bg-white p-5 text-center shadow-xs">
-            <p className="text-3xl sm:text-4xl font-extrabold text-[#4255FF]">{remainingDays}</p>
-            <p className="text-sm font-bold text-[#1A1D28] mt-1">Ngày còn lại</p>
-            <p className="text-xs text-[#586380] mt-0.5">
+          <div className="rounded-[22px] bg-[#FFF5D6] p-5 text-center">
+            <p className="text-3xl sm:text-4xl font-extrabold text-[#1E2E4A]">{remainingDays}</p>
+            <p className="text-sm font-bold text-[#1E2E4A] mt-1">Ngày còn lại</p>
+            <p className="text-xs font-medium text-[#5A6B6C] mt-0.5">
               Cuối tháng ({lastDayOfMonth}) - Hiện tại ({currentDay})
             </p>
           </div>
         </div>
 
         {/* Chú thích màu sắc (Legend) */}
-        <div className="rounded-2xl border border-[#E2E4E9] bg-white p-4 shadow-xs">
-          <p className="text-xs font-bold text-[#586380] mb-3 uppercase tracking-wider">
+        <div className="rounded-[22px] bg-[#E6F3FB] p-5">
+          <p className="text-xs font-bold text-[#0D6153] mb-3 uppercase tracking-wider">
             Chú thích lịch
           </p>
           <div className="flex flex-col gap-2.5 text-xs">
             <div className="flex items-center gap-2.5">
-              <span className="w-3.5 h-3.5 rounded-md bg-[#23B26D] shadow-xs shrink-0" />
-              <span className="font-medium text-[#1A1D28]">Đã học (điểm danh ngày)</span>
+              <span className="w-4 h-4 rounded-full bg-[#0D6153] shrink-0" />
+              <span className="font-bold text-[#1E2E4A]">Đã học (điểm danh ngày)</span>
             </div>
             <div className="flex items-center gap-2.5">
-              <span className="w-3.5 h-3.5 rounded-md bg-blue-100 ring-2 ring-[#4255FF] shrink-0" />
-              <span className="font-medium text-[#1A1D28]">Hôm nay</span>
+              <span className="w-4 h-4 rounded-full bg-[#FCEAE2] ring-2 ring-[#E07A5F] shrink-0" />
+              <span className="font-bold text-[#1E2E4A]">Hôm nay</span>
             </div>
             <div className="flex items-center gap-2.5">
-              <span className="w-3.5 h-3.5 rounded-md bg-[#F6F7FB] border border-[#E2E4E9] shrink-0" />
-              <span className="font-medium text-[#586380]">Chưa học</span>
+              <span className="w-4 h-4 rounded-full bg-white border border-[#EAE4D7] shrink-0" />
+              <span className="font-semibold text-[#5A6B6C]">Chưa học</span>
             </div>
           </div>
         </div>
@@ -145,9 +145,9 @@ export function MonthlyTracker() {
 
       {/* ─── Cột bên phải: Lịch tháng ─── */}
       <div className="flex-1 w-full">
-        <div className="rounded-2xl border border-[#E2E4E9] bg-white p-5 sm:p-6 shadow-xs">
+        <div className="rounded-[24px] border border-[#EAE4D7] bg-white p-5 sm:p-6">
           <div className="flex items-center justify-between mb-5">
-            <h2 className="text-base sm:text-lg font-bold text-[#1A1D28] flex items-center gap-2">
+            <h2 className="text-base sm:text-lg font-extrabold text-[#1E2E4A] flex items-center gap-2">
               <span>🗓️</span>
               <span>Tháng {format(viewMonthDate, "MM/yyyy")}</span>
             </h2>
@@ -155,7 +155,7 @@ export function MonthlyTracker() {
               <button
                 type="button"
                 onClick={() => setViewMonthDate((prev) => subMonths(prev, 1))}
-                className="p-1.5 rounded-lg hover:bg-[#EDEFF4] border border-[#E2E4E9] text-[#586380] hover:text-[#1A1D28] transition-colors cursor-pointer"
+                className="p-2 rounded-full bg-[#E4F1ED] text-[#0D6153] hover:bg-[#0D6153] hover:text-white transition-colors cursor-pointer"
                 title="Tháng trước"
                 aria-label="Tháng trước"
               >
@@ -168,7 +168,7 @@ export function MonthlyTracker() {
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    strokeWidth={2}
+                    strokeWidth={2.5}
                     d="M15 19l-7-7 7-7"
                   />
                 </svg>
@@ -176,7 +176,7 @@ export function MonthlyTracker() {
               <button
                 type="button"
                 onClick={() => setViewMonthDate(new Date())}
-                className="px-2.5 py-1 text-xs font-semibold rounded-lg hover:bg-[#EDEFF4] border border-[#E2E4E9] text-[#586380] hover:text-[#1A1D28] transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 text-xs font-bold rounded-full bg-[#FFF5D6] text-[#1E2E4A] hover:bg-[#fcecb8] transition-colors cursor-pointer"
                 title="Về tháng hiện tại"
               >
                 Hôm nay
@@ -184,7 +184,7 @@ export function MonthlyTracker() {
               <button
                 type="button"
                 onClick={() => setViewMonthDate((prev) => addMonths(prev, 1))}
-                className="p-1.5 rounded-lg hover:bg-[#EDEFF4] border border-[#E2E4E9] text-[#586380] hover:text-[#1A1D28] transition-colors cursor-pointer"
+                className="p-2 rounded-full bg-[#E4F1ED] text-[#0D6153] hover:bg-[#0D6153] hover:text-white transition-colors cursor-pointer"
                 title="Tháng sau"
                 aria-label="Tháng sau"
               >
@@ -197,7 +197,7 @@ export function MonthlyTracker() {
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    strokeWidth={2}
+                    strokeWidth={2.5}
                     d="M9 5l7 7-7 7"
                   />
                 </svg>
@@ -209,7 +209,7 @@ export function MonthlyTracker() {
             {["T2", "T3", "T4", "T5", "T6", "T7", "CN"].map((d) => (
               <div
                 key={d}
-                className="font-bold text-[#586380] py-1.5 text-xs sm:text-sm"
+                className="font-bold text-[#5A6B6C] py-1.5 text-xs sm:text-sm"
               >
                 {d}
               </div>
@@ -233,14 +233,14 @@ export function MonthlyTracker() {
                     type="button"
                     onClick={() => toggleDate(d)}
                     className={`
-                      aspect-square flex items-center justify-center rounded-xl text-sm sm:text-base font-semibold
+                      aspect-square flex items-center justify-center rounded-2xl text-sm sm:text-base font-bold
                       transition-all duration-200 cursor-pointer select-none relative
                       ${
                         selected
-                          ? "bg-[#23B26D] text-white shadow-xs scale-105"
+                          ? "bg-[#0D6153] text-white"
                           : isToday
-                            ? "bg-blue-100 text-[#4255FF] ring-2 ring-[#4255FF]"
-                            : "bg-[#F6F7FB] hover:bg-[#EDEFF4] text-[#1A1D28] border border-[#E2E4E9]"
+                            ? "bg-[#FCEAE2] text-[#1E2E4A] ring-2 ring-[#E07A5F]"
+                            : "bg-[#FDF9F0] hover:bg-[#E4F1ED] text-[#1E2E4A]"
                       }
                     `}
                     title={`${format(d, "dd/MM/yyyy")}: ${

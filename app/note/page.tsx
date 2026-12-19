@@ -106,19 +106,19 @@ export default function NotePage() {
   }, [board.columns, selectedColorFilter]);
 
   return (
-    <div className="h-[calc(100dvh-4rem)] max-h-[calc(100dvh-4rem)] flex flex-col overflow-hidden bg-background/40">
+    <div className="h-[calc(100dvh-4rem)] max-h-[calc(100dvh-4rem)] flex flex-col overflow-hidden bg-[#FDF9F0]">
       {/* ─── Top Minimalist Toolbar ─────────────────────────────── */}
-      <div className="border-b border-border/60 bg-surface/30 backdrop-blur-md px-4 sm:px-6 py-2.5">
+      <div className="border-b border-[#EAE4D7] bg-[#FDF9F0]/95 backdrop-blur-md px-4 sm:px-6 py-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           {/* Left: Color filter tags */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
             <button
               type="button"
               onClick={() => setSelectedColorFilter("all")}
-              className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-all ${
+              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                 selectedColorFilter === "all"
-                  ? "bg-foreground text-background shadow-xs"
-                  : "text-foreground-muted hover:text-foreground bg-surface/70"
+                  ? "bg-[#1E2E4A] text-white"
+                  : "text-[#5A6B6C] hover:text-[#0D6153] bg-white border border-[#EAE4D7]"
               }`}
             >
               Tất cả
@@ -132,10 +132,10 @@ export default function NotePage() {
                   onClick={() =>
                     setSelectedColorFilter(isSelected ? "all" : cKey)
                   }
-                  className={`flex items-center gap-1.5 rounded-lg px-2 py-1 text-[11px] font-medium transition-all ${
+                  className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                     isSelected
                       ? `${LABEL_COLORS[cKey].bg} ${LABEL_COLORS[cKey].text} ring-1 ${LABEL_COLORS[cKey].border}`
-                      : "opacity-70 hover:opacity-100 bg-surface/40 text-foreground-muted"
+                      : "opacity-80 hover:opacity-100 bg-white border border-[#EAE4D7] text-[#5A6B6C]"
                   }`}
                 >
                   <span
@@ -151,13 +151,13 @@ export default function NotePage() {
 
           {/* Right: Add Column & Count summary */}
           <div className="flex items-center gap-2.5">
-            <span className="text-xs font-semibold text-foreground-muted px-2 py-1 rounded-lg bg-surface/50 border border-border/50">
+            <span className="text-xs font-bold text-[#1E2E4A] px-3.5 py-1.5 rounded-full bg-[#FFF5D6]">
               📋 {totalCardsCount} thẻ
             </span>
             <button
               type="button"
               onClick={() => setIsAddingColumn(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-indigo/30 bg-indigo/10 px-3 py-1.5 text-xs font-bold text-indigo-light hover:bg-indigo/20 hover:border-indigo/50 transition-all shadow-xs"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#0D6153] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#0A4D42] transition-all cursor-pointer"
             >
               <span>＋</span> Thêm cột
             </button>
@@ -174,11 +174,18 @@ export default function NotePage() {
               colIndex < filteredColumns.length - 1
                 ? filteredColumns[colIndex + 1]
                 : null;
+            const columnPastelBgs = [
+              "bg-[#E6F3FB]",
+              "bg-[#FFF5D6]",
+              "bg-[#FCEAE2]",
+              "bg-[#E4F1ED]",
+            ];
+            const colBg = columnPastelBgs[colIndex % columnPastelBgs.length];
 
             return (
               <div
                 key={col.id}
-                className="flex h-full w-80 sm:w-[330px] shrink-0 flex-col rounded-2xl border border-border/70 bg-surface/45 backdrop-blur-xl p-3.5 shadow-sm transition-all hover:border-border"
+                className={`flex h-full w-80 sm:w-[330px] shrink-0 flex-col rounded-[24px] ${colBg} p-4 transition-all`}
               >
                 {/* Column Header */}
                 <div className="flex items-center justify-between mb-3 px-1">

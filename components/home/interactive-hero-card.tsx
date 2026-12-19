@@ -46,56 +46,49 @@ export function InteractiveHeroCard({ initialRetentionRate = 0 }: InteractiveHer
   };
 
   return (
-    <div className="relative mx-auto w-full max-w-sm sm:max-w-md perspective-1000 select-none">
+    <div className="relative mx-auto w-full max-w-sm sm:max-w-md perspective-1000 select-none py-3">
       {/* Floating mini badge: Streak */}
-      <div className="animate-float absolute -top-4 -left-3 sm:-left-6 z-20 flex items-center gap-2 rounded-2xl border border-[#E2E4E9] bg-white px-3.5 py-1.5 shadow-lg">
-        <span className="text-base sm:text-lg">🔥</span>
-        <div>
-          <p className="text-[10px] font-bold uppercase tracking-wider text-[#939BB4]">Chuỗi ngày</p>
-          <p className="text-xs font-black text-[#FFCD1F]">
-            {streak} ngày liên tục
-          </p>
+      <div className="animate-float absolute top-0 -left-2 sm:-left-4 z-20 flex items-center gap-2 rounded-full bg-[#FFF5D6] border border-[#EAE4D7] px-3.5 py-1.5">
+        <span className="text-base">🔥</span>
+        <div className="flex items-baseline gap-1.5">
+          <p className="text-xs font-extrabold text-[#1E2E4A]">{streak} ngày</p>
+          <p className="text-[10px] font-bold text-[#5A6B6C]">liên tục</p>
         </div>
       </div>
 
       {/* Floating mini badge: Mastery */}
       <div
-        className="animate-float absolute -bottom-3 -right-3 sm:-right-4 z-20 flex items-center gap-2 rounded-2xl border border-[#E2E4E9] bg-white px-3.5 py-1.5 shadow-lg"
+        className="animate-float absolute bottom-0 -right-2 sm:-right-3 z-20 flex items-center gap-2 rounded-full bg-[#E4F1ED] border border-[#EAE4D7] px-3.5 py-1.5"
         style={{ animationDelay: "1.5s" }}
       >
-        <span className="text-base sm:text-lg">🌱</span>
-        <div>
-          <p className="text-[10px] font-bold uppercase tracking-wider text-[#939BB4]">Tiến độ</p>
-          <p className="text-xs font-black text-[#23B26D]">
-            Đã nhớ {initialRetentionRate}%
-          </p>
-        </div>
+        <span className="text-base">🌱</span>
+        <p className="text-xs font-extrabold text-[#0D6153]">
+          Đã nhớ {initialRetentionRate}%
+        </p>
       </div>
 
       {/* The 3D Flip Card */}
       <div
         onClick={() => setIsFlipped(!isFlipped)}
-        className="group cursor-pointer h-72 sm:h-80 w-full transition-transform duration-300 hover:scale-[1.02]"
+        className="group cursor-pointer h-64 sm:h-72 w-full transition-transform duration-300 hover:scale-[1.01]"
         title="Bấm để lật thẻ"
       >
         <div
-          className={`flip-card-inner h-full w-full rounded-3xl transition-transform duration-700 [transform-style:preserve-3d] ${
+          className={`flip-card-inner h-full w-full rounded-[24px] transition-transform duration-700 [transform-style:preserve-3d] ${
             isFlipped ? "[transform:rotateY(180deg)]" : ""
           }`}
         >
           {/* ═══════ CARD FRONT ═══════ */}
-          <div className="glass-card absolute inset-0 flex flex-col justify-between overflow-hidden p-6 sm:p-7 [backface-visibility:hidden]">
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#4255FF] opacity-80 rounded-t-2xl" />
-
+          <div className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[24px] border border-[#EAE4D7] bg-white p-6 [backface-visibility:hidden]">
             {/* Header of front */}
-            <div className="flex items-center justify-between">
-              <span className="rounded-full border border-[#4255FF]/20 bg-[#4255FF]/8 px-3 py-1 text-xs font-bold text-[#4255FF]">
-                🇬🇧 English • Oxford 3000 • C1
+            <div className="flex items-center justify-between gap-2">
+              <span className="rounded-full bg-[#E6F3FB] px-3.5 py-1 text-xs font-bold text-[#0D6153]">
+                🇬🇧 English • C1
               </span>
               <button
                 type="button"
                 onClick={handleAudio}
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E4E9] bg-white text-base shadow-sm hover:bg-[#EDEFF4] hover:scale-110 active:scale-95 transition-all"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#E4F1ED] text-base hover:bg-[#0D6153] hover:text-white active:scale-95 transition-all cursor-pointer"
                 title="Nghe phát âm"
                 aria-label="Nghe phát âm"
               >
@@ -105,54 +98,52 @@ export function InteractiveHeroCard({ initialRetentionRate = 0 }: InteractiveHer
 
             {/* Core word & IPA */}
             <div className="text-center my-auto py-2">
-              <h2 className="text-3xl sm:text-4xl font-black text-[#1A1D28] tracking-tight mb-1.5">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1E2E4A] tracking-tight mb-2">
                 Perseverance
               </h2>
-              <span className="inline-block rounded-full bg-[#4255FF]/8 px-3 py-0.5 text-xs sm:text-sm font-semibold tracking-wide text-[#4255FF]">
+              <span className="inline-block rounded-full bg-[#FCEAE2] px-3.5 py-1 text-xs sm:text-sm font-bold text-[#1E2E4A]">
                 /ˌpɜː.sɪˈvɪə.rəns/
               </span>
             </div>
 
             {/* Bottom prompt */}
-            <div className="flex items-center justify-between border-t border-[#E2E4E9] pt-3 text-xs text-[#939BB4]">
-              <span className="flex items-center gap-1 font-medium text-[#586380]">
+            <div className="flex items-center justify-between border-t border-[#EAE4D7] pt-3 text-xs">
+              <span className="flex items-center gap-1 font-semibold text-[#5A6B6C]">
                 🔄 Bấm để lật xem nghĩa
               </span>
-              <span className="font-bold text-[#4255FF]">Cấp độ 5 ⚡</span>
+              <span className="font-extrabold text-[#0D6153]">Cấp độ 5 ⚡</span>
             </div>
           </div>
 
           {/* ═══════ CARD BACK ═══════ */}
-          <div className="glass-card absolute inset-0 flex flex-col justify-between overflow-hidden p-6 sm:p-7 [backface-visibility:hidden] [transform:rotateY(180deg)]">
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#23B26D] opacity-80 rounded-t-2xl" />
-
+          <div className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[24px] border border-[#EAE4D7] bg-[#E4F1ED] p-6 [backface-visibility:hidden] [transform:rotateY(180deg)]">
             <div className="flex items-center justify-between">
-              <span className="rounded-full border border-[#23B26D]/20 bg-[#23B26D]/8 px-3 py-1 text-xs font-bold text-[#23B26D]">
+              <span className="rounded-full bg-white px-3.5 py-1 text-xs font-bold text-[#0D6153]">
                 ✅ Nghĩa tiếng Việt
               </span>
-              <span className="text-xs text-[#939BB4] font-medium">Bấm để lật lại ↩</span>
+              <span className="text-xs text-[#5A6B6C] font-semibold">Bấm để lật lại ↩</span>
             </div>
 
             <div className="my-auto text-left py-2 space-y-2.5">
               <div>
-                <h3 className="text-xl sm:text-2xl font-black text-[#1A1D28]">
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[#1E2E4A]">
                   Sự kiên trì, bền bỉ
                 </h3>
-                <p className="text-xs sm:text-sm font-medium text-[#586380] mt-0.5">
+                <p className="text-xs sm:text-sm font-medium text-[#5A6B6C] mt-0.5">
                   Quyết tâm theo đuổi mục tiêu dù gặp nhiều trở ngại
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#E2E4E9] bg-[#F6F7FB] p-2.5 sm:p-3 text-xs leading-relaxed text-[#586380]">
-                <p className="italic text-[#939BB4]">
+              <div className="rounded-[18px] bg-white/85 p-3 text-xs leading-relaxed text-[#5A6B6C]">
+                <p className="italic">
                   &ldquo;Through hard work and perseverance, you can achieve any goal in life.&rdquo;
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center justify-between border-t border-[#E2E4E9] pt-3 text-xs">
-              <span className="font-semibold text-[#23B26D]">🌱 Đã thuộc vững</span>
-              <span className="text-[#939BB4]">Ôn lại sau 24 ngày</span>
+            <div className="flex items-center justify-between border-t border-[#0D6153]/15 pt-3 text-xs">
+              <span className="font-bold text-[#0D6153]">🌱 Đã thuộc vững</span>
+              <span className="font-medium text-[#5A6B6C]">Ôn lại sau 24 ngày</span>
             </div>
           </div>
         </div>

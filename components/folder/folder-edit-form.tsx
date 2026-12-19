@@ -11,8 +11,8 @@ interface FolderEditFormProps {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-[#E2E4E9] bg-white px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#1A1D28] outline-none transition-all placeholder:text-[#939BB4] focus:border-[#4255FF] focus:ring-2 focus:ring-[#4255FF]/10";
-const labelClass = "mb-1 block text-xs font-bold uppercase tracking-wider text-[#586380]";
+  "w-full rounded-2xl border border-[#EAE4D7] bg-white px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#1E2E4A] outline-none transition-all placeholder:text-[#7F8E8F] focus:border-[#0D6153] focus:ring-2 focus:ring-[#0D6153]/10";
+const labelClass = "mb-1 block text-xs font-bold uppercase tracking-wider text-[#5A6B6C]";
 
 export function FolderEditForm({ folder, total, onSave, onCancel }: FolderEditFormProps) {
   const [name, setName] = useState(folder.name ?? "");
@@ -42,9 +42,9 @@ export function FolderEditForm({ folder, total, onSave, onCancel }: FolderEditFo
   return (
     <form
       onSubmit={handleSubmit}
-      className="animate-fade-in relative space-y-3.5 rounded-2xl border border-[#E2E4E9] bg-white p-4 sm:p-5 shadow-xs"
+      className="animate-fade-in relative space-y-3.5 rounded-2xl border border-[#EAE4D7] bg-white p-4 sm:p-5 shadow-xs"
     >
-      <h3 className="text-sm font-bold text-[#1A1D28]">⚙️ Chỉnh sửa Thư Mục</h3>
+      <h3 className="text-sm font-bold text-[#1E2E4A]">⚙️ Chỉnh sửa Thư Mục</h3>
 
       <div>
         <label className={labelClass}>Ngôn ngữ học tập</label>
@@ -52,10 +52,10 @@ export function FolderEditForm({ folder, total, onSave, onCancel }: FolderEditFo
           <button
             type="button"
             onClick={() => setLanguage("japanese")}
-            className={`flex items-center justify-center gap-1.5 rounded-xl border-2 py-1.5 px-2 text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center justify-center gap-1.5 rounded-2xl border-2 py-1.5 px-2 text-xs font-bold transition-all cursor-pointer ${
               language === "japanese"
-                ? "border-red-500 bg-red-50 text-red-600"
-                : "border-[#E2E4E9] bg-white text-[#586380] hover:bg-[#EDEFF4]"
+                ? "border-red-500 bg-[#FCEAE2] text-red-600"
+                : "border-[#EAE4D7] bg-white text-[#5A6B6C] hover:bg-[#E4F1ED]"
             }`}
           >
             <span>🇯🇵</span> Tiếng Nhật
@@ -63,10 +63,10 @@ export function FolderEditForm({ folder, total, onSave, onCancel }: FolderEditFo
           <button
             type="button"
             onClick={() => setLanguage("english")}
-            className={`flex items-center justify-center gap-1.5 rounded-xl border-2 py-1.5 px-2 text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center justify-center gap-1.5 rounded-2xl border-2 py-1.5 px-2 text-xs font-bold transition-all cursor-pointer ${
               language === "english"
-                ? "border-[#4255FF] bg-blue-50 text-[#4255FF]"
-                : "border-[#E2E4E9] bg-white text-[#586380] hover:bg-[#EDEFF4]"
+                ? "border-[#0D6153] bg-[#E6F3FB] text-[#0D6153]"
+                : "border-[#EAE4D7] bg-white text-[#5A6B6C] hover:bg-[#E4F1ED]"
             }`}
           >
             <span>🇬🇧</span> Tiếng Anh
@@ -116,7 +116,7 @@ export function FolderEditForm({ folder, total, onSave, onCancel }: FolderEditFo
           placeholder="VD: 50 (trống = ∞)"
           className={inputClass}
         />
-        <p className="mt-1 text-[11px] text-[#939BB4]">
+        <p className="mt-1 text-[11px] text-[#7F8E8F]">
           Giới hạn: {total}/{limit ? limit : "∞"} từ
         </p>
       </div>
@@ -125,14 +125,14 @@ export function FolderEditForm({ folder, total, onSave, onCancel }: FolderEditFo
         <button
           type="submit"
           disabled={saving}
-          className="flex-1 cursor-pointer rounded-xl bg-[#4255FF] py-2 text-xs sm:text-sm font-bold text-white transition-all hover:bg-[#3344DD] active:scale-98 disabled:opacity-50"
+          className="flex-1 cursor-pointer rounded-2xl bg-[#0D6153] py-2 text-xs sm:text-sm font-bold text-white transition-all hover:bg-[#0A4D42] active:scale-98 disabled:opacity-50"
         >
           {saving ? "⏳ Đang lưu..." : "✅ Lưu"}
         </button>
         <button
           type="button"
           onClick={onCancel}
-          className="cursor-pointer rounded-xl border border-[#E2E4E9] bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-[#586380] hover:bg-[#EDEFF4]"
+          className="cursor-pointer rounded-2xl border border-[#EAE4D7] bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-[#5A6B6C] hover:bg-[#E4F1ED]"
         >
           Hủy
         </button>

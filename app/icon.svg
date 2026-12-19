@@ -1,16 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
-  <!-- Quizlet Vibrant Blue Squircle -->
-  <rect width="100" height="100" rx="26" fill="#4255FF" />
-  
-  <!-- Centered White Bold Letter Q -->
+  <!-- Soft UI Pastel Teal Squircle -->
+  <rect width="100" height="100" rx="28" fill="#0D6153" />
+  <!-- Cute rounded sparkle / leaf accent -->
+  <circle cx="76" cy="24" r="9" fill="#FFF5D6" />
+  <!-- Centered White Bold Letter N -->
   <text
     x="50"
-    y="70"
-    font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', Arial, sans-serif"
-    font-size="64"
+    y="69"
+    font-family="'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif"
+    font-size="56"
     font-weight="900"
     fill="#FFFFFF"
     text-anchor="middle"
     dominant-baseline="auto"
-  >Q</text>
+  >M</text>
 </svg>

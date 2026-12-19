@@ -55,7 +55,7 @@ export function FlashcardStep({ card, onPlay, onNext }: FlashcardStepProps) {
         <button
           type="button"
           onClick={() => onPlay(card.word)}
-          className="p-2 rounded-xl text-[#586380] hover:text-[#4255FF] hover:bg-surface-hover border border-border/60 transition-all cursor-pointer"
+          className="p-2 rounded-2xl text-[#5A6B6C] hover:text-[#0D6153] hover:bg-surface-hover border border-border/60 transition-all cursor-pointer"
           title="Nghe phát âm chuẩn"
           aria-label="Nghe phát âm"
         >
@@ -85,14 +85,14 @@ export function FlashcardStep({ card, onPlay, onNext }: FlashcardStepProps) {
       {/* 5. Hình ảnh */}
       {card.imageUrl && (
         <div className="mx-auto mb-6 flex flex-col items-center">
-          <div className="max-h-60 max-w-sm overflow-hidden rounded-2xl border-2 border-indigo/20 shadow-xl bg-surface/80 p-2">
+          <div className="max-h-60 max-w-sm overflow-hidden rounded-2xl border-2 border-indigo/20 shadow-xs bg-surface/80 p-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={card.imageUrl}
               alt={card.word}
               loading="lazy"
               decoding="async"
-              className="max-h-56 w-auto object-contain rounded-xl"
+              className="max-h-56 w-auto object-contain rounded-2xl"
             />
           </div>
           <span className="mt-1.5 text-[11px] font-semibold text-foreground-dim uppercase tracking-wider">
@@ -145,7 +145,7 @@ export function FlashcardStep({ card, onPlay, onNext }: FlashcardStepProps) {
         <button
           type="button"
           onClick={onNext}
-          className="flex-1 cursor-pointer rounded-2xl bg-gradient-to-r from-emerald to-teal-500 py-4 text-lg font-bold text-white transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-emerald/25 active:scale-[0.98]"
+          className="flex-1 cursor-pointer rounded-2xl bg-gradient-to-r from-emerald to-teal-500 py-4 text-lg font-bold text-white transition-all duration-300 hover:scale-[1.02] hover:shadow-xs hover:shadow-emerald/25 active:scale-[0.98]"
         >
           ✅ Đã nhớ — Tiếp tục
         </button>

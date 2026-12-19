@@ -26,21 +26,21 @@ export function CardsHeader({
   return (
     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
       <div className="flex items-center gap-2.5">
-        <h2 className="text-lg font-bold text-[#1A1D28]">Danh Sách Thẻ</h2>
-        <span className="rounded-full bg-[#EDEFF4] px-2.5 py-0.5 text-xs font-bold text-[#586380]">
+        <h2 className="text-lg sm:text-xl font-extrabold text-[#1E2E4A]">Danh Sách Thẻ</h2>
+        <span className="rounded-full bg-[#FFF5D6] px-3 py-0.5 text-xs font-extrabold text-[#1E2E4A]">
           {count} Thẻ
         </span>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2.5">
+      <div className="flex flex-wrap items-center gap-2">
         {onToggleAddCard && (
           <button
             type="button"
             onClick={onToggleAddCard}
-            className={`cursor-pointer rounded-xl px-3.5 py-2 text-xs font-bold transition-all shadow-xs ${
+            className={`cursor-pointer rounded-full px-4 py-2 text-xs font-bold transition-all ${
               showCardForm
-                ? "bg-[#1A1D28] text-white"
-                : "bg-white border border-[#E2E4E9] text-[#1A1D28] hover:bg-[#EDEFF4]"
+                ? "bg-[#1E2E4A] text-white"
+                : "bg-white border border-[#EAE4D7] text-[#1E2E4A] hover:bg-[#E4F1ED]"
             }`}
           >
             {showCardForm ? "✕ Đóng Form" : "＋ Thêm Thẻ"}
@@ -50,10 +50,10 @@ export function CardsHeader({
           <button
             type="button"
             onClick={onToggleBulkImport}
-            className={`cursor-pointer rounded-xl px-3.5 py-2 text-xs font-bold transition-all shadow-xs ${
+            className={`cursor-pointer rounded-full px-4 py-2 text-xs font-bold transition-all ${
               showBulkImport
-                ? "bg-[#4255FF] text-white"
-                : "bg-[#4255FF] text-white hover:bg-[#3344DD]"
+                ? "bg-[#1E2E4A] text-white"
+                : "bg-[#E6F3FB] text-[#0D6153] hover:bg-[#d5eaf7]"
             }`}
           >
             {showBulkImport ? "✕ Đóng Nhập Excel" : "📊 Nhập File Excel"}
@@ -63,10 +63,10 @@ export function CardsHeader({
           <button
             type="button"
             onClick={onToggleSheetSync}
-            className={`cursor-pointer rounded-xl px-3.5 py-2 text-xs font-bold transition-all shadow-xs ${
+            className={`cursor-pointer rounded-full px-4 py-2 text-xs font-bold transition-all ${
               showSheetSync
-                ? "bg-emerald-600 text-white"
-                : "bg-white border border-emerald-300 text-emerald-700 hover:bg-emerald-50"
+                ? "bg-[#0D6153] text-white"
+                : "bg-[#E4F1ED] text-[#0D6153] hover:bg-[#0D6153] hover:text-white"
             }`}
             title="Đồng bộ trực tiếp 2 chiều với Google Sheet"
           >

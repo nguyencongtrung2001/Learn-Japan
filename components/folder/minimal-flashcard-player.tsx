@@ -267,12 +267,12 @@ export function MinimalFlashcardPlayer({
         <div className="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-3xl mb-4 border border-gray-200">
           ⭐
         </div>
-        <h3 className="text-xl font-bold text-[#1A1D28] mb-2">
+        <h3 className="text-xl font-bold text-[#1E2E4A] mb-2">
           {onlyStarred
             ? "Không có thẻ nào được gắn sao"
             : "Chưa có thẻ từ vựng nào"}
         </h3>
-        <p className="text-sm text-[#586380] max-w-md mb-6">
+        <p className="text-sm text-[#5A6B6C] max-w-md mb-6">
           {onlyStarred
             ? "Bạn chưa đánh dấu sao cho thẻ nào. Hãy gắn sao các từ khó để ôn tập riêng!"
             : "Bộ thẻ này hiện chưa có từ vựng nào để học."}
@@ -282,7 +282,7 @@ export function MinimalFlashcardPlayer({
             <button
               type="button"
               onClick={() => setOnlyStarred(false)}
-              className="px-5 py-2.5 rounded-xl bg-[#4255FF] text-white font-semibold text-sm hover:bg-[#3344dd] transition-all cursor-pointer shadow-md"
+              className="px-5 py-2.5 rounded-2xl bg-[#0D6153] text-white font-semibold text-sm hover:bg-[#0A4D42] transition-all cursor-pointer shadow-md"
             >
               Học tất cả các thẻ
             </button>
@@ -291,7 +291,7 @@ export function MinimalFlashcardPlayer({
             <button
               type="button"
               onClick={onBackToClassic}
-              className="px-5 py-2.5 rounded-xl bg-white border border-gray-300 text-[#1A1D28] font-semibold text-sm hover:bg-gray-50 transition-all cursor-pointer"
+              className="px-5 py-2.5 rounded-2xl bg-white border border-gray-300 text-[#1E2E4A] font-semibold text-sm hover:bg-gray-50 transition-all cursor-pointer"
             >
               Về giao diện quản lý
             </button>
@@ -331,12 +331,12 @@ export function MinimalFlashcardPlayer({
 
   return (
     <div
-      className={`h-full flex flex-col justify-between selection:bg-[#4255FF]/20 overflow-hidden bg-transparent ${
+      className={`h-full flex flex-col justify-between selection:bg-[#0D6153]/20 overflow-hidden bg-transparent ${
         isSplitView ? "" : "max-w-5xl mx-auto px-4 sm:px-6 py-1.5 sm:py-2"
       }`}
       style={{
         backgroundColor: "transparent",
-        color: "#1A1D28",
+        color: "#1E2E4A",
       }}
     >
       {/* ════════════════════════════════════════════════════════════
@@ -350,7 +350,7 @@ export function MinimalFlashcardPlayer({
               <button
                 type="button"
                 onClick={onBackToClassic}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-[#586380] hover:text-[#1A1D28] hover:bg-white transition-all cursor-pointer shadow-xs border border-transparent hover:border-gray-200 shrink-0"
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-2xl text-xs sm:text-sm font-semibold text-[#5A6B6C] hover:text-[#1E2E4A] hover:bg-white transition-all cursor-pointer shadow-xs border border-transparent hover:border-gray-200 shrink-0"
                 title="Quay lại giao diện quản lý"
               >
                 <span>‹</span>
@@ -363,18 +363,18 @@ export function MinimalFlashcardPlayer({
             <div className="h-4 w-px bg-gray-300 hidden md:block" />
 
             <div className="min-w-0 hidden sm:block">
-              <h1 className="text-sm sm:text-base font-bold text-[#1A1D28] truncate">
+              <h1 className="text-sm sm:text-base font-bold text-[#1E2E4A] truncate">
                 {folder.name}
               </h1>
-              <span className="text-xs text-[#586380] font-medium hidden md:inline">
+              <span className="text-xs text-[#5A6B6C] font-medium hidden md:inline">
                 {folder.language === "japanese" ? "🇯🇵 Tiếng Nhật" : "🇬🇧 Tiếng Anh"} • {activeList.length} thẻ
               </span>
             </div>
           </div>
 
           {/* Top-Center: Progress Counter (hiển thị rõ cả trên desktop & mobile) */}
-          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white shadow-xs border border-gray-200 font-mono text-xs font-bold text-[#1A1D28]">
-            <span className="text-[#4255FF]">{safeIndex + 1}</span>
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white shadow-xs border border-gray-200 font-mono text-xs font-bold text-[#1E2E4A]">
+            <span className="text-[#0D6153]">{safeIndex + 1}</span>
             <span className="text-gray-300">/</span>
             <span>{activeList.length}</span>
           </div>
@@ -385,10 +385,10 @@ export function MinimalFlashcardPlayer({
             <button
               type="button"
               onClick={() => setOnlyStarred(!onlyStarred)}
-              className={`p-2 rounded-xl border transition-all cursor-pointer text-sm ${
+              className={`p-2 rounded-2xl border transition-all cursor-pointer text-sm ${
                 onlyStarred
-                  ? "bg-[#FFCD1F]/20 text-amber-700 border-amber-300 shadow-xs"
-                  : "bg-white text-[#586380] hover:text-[#1A1D28] border-gray-200"
+                  ? "bg-[#F2A93B]/20 text-amber-700 border-amber-300 shadow-xs"
+                  : "bg-white text-[#5A6B6C] hover:text-[#1E2E4A] border-gray-200"
               }`}
               title={onlyStarred ? "Đang lọc: Thẻ có sao" : "Lọc thẻ có sao"}
             >
@@ -399,7 +399,7 @@ export function MinimalFlashcardPlayer({
             <button
               type="button"
               onClick={() => setShowShortcutsHelp(!showShortcutsHelp)}
-              className="p-2 rounded-xl bg-white border border-gray-200 text-[#586380] hover:text-[#1A1D28] hover:bg-gray-50 transition-all cursor-pointer text-sm hidden sm:block"
+              className="p-2 rounded-2xl bg-white border border-gray-200 text-[#5A6B6C] hover:text-[#1E2E4A] hover:bg-gray-50 transition-all cursor-pointer text-sm hidden sm:block"
               title="Phím tắt điều khiển"
             >
               ⌨️
@@ -409,7 +409,7 @@ export function MinimalFlashcardPlayer({
             <button
               type="button"
               onClick={() => setShowSettings(!showSettings)}
-              className="p-2 rounded-xl bg-white border border-gray-200 text-[#586380] hover:text-[#1A1D28] hover:bg-gray-50 transition-all cursor-pointer text-sm"
+              className="p-2 rounded-2xl bg-white border border-gray-200 text-[#5A6B6C] hover:text-[#1E2E4A] hover:bg-gray-50 transition-all cursor-pointer text-sm"
               title="Cài đặt hiển thị & phát âm"
             >
               ⚙️
@@ -417,21 +417,21 @@ export function MinimalFlashcardPlayer({
 
             {/* Dropdown cài đặt */}
             {showSettings && (
-              <div className="absolute right-0 top-12 z-40 w-72 p-4 rounded-2xl bg-white border border-gray-200 shadow-xl space-y-4 animate-fade-in text-xs">
-                <div className="font-bold text-[#1A1D28] text-sm border-b border-gray-100 pb-2">
+              <div className="absolute right-0 top-12 z-40 w-72 p-4 rounded-2xl bg-white border border-gray-200 shadow-xs space-y-4 animate-fade-in text-xs">
+                <div className="font-bold text-[#1E2E4A] text-sm border-b border-gray-100 pb-2">
                   Tùy chọn học tập
                 </div>
 
                 {/* Tự động phát âm thanh */}
                 <div className="flex items-center justify-between">
-                  <span className="font-medium text-[#1A1D28]">Tự động phát âm</span>
+                  <span className="font-medium text-[#1E2E4A]">Tự động phát âm</span>
                   <button
                     type="button"
                     onClick={() => setAutoAudio(!autoAudio)}
                     className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
                       autoAudio
-                        ? "bg-[#23B26D]/15 text-[#23B26D]"
-                        : "bg-gray-100 text-[#586380]"
+                        ? "bg-[#0D6153]/15 text-[#0D6153]"
+                        : "bg-gray-100 text-[#5A6B6C]"
                     }`}
                   >
                     {autoAudio ? "Bật" : "Tắt"}
@@ -440,7 +440,7 @@ export function MinimalFlashcardPlayer({
 
                 {/* Mặt trước hiển thị */}
                 <div>
-                  <span className="block font-medium text-[#1A1D28] mb-1.5">
+                  <span className="block font-medium text-[#1E2E4A] mb-1.5">
                     Mặt trước hiển thị:
                   </span>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -449,8 +449,8 @@ export function MinimalFlashcardPlayer({
                       onClick={() => setShowFrontFirst("term")}
                       className={`py-1.5 px-2 rounded-lg font-semibold text-center transition-all cursor-pointer border ${
                         showFrontFirst === "term"
-                          ? "bg-[#4255FF] text-white border-[#4255FF]"
-                          : "bg-gray-50 text-[#586380] border-gray-200"
+                          ? "bg-[#0D6153] text-white border-[#0D6153]"
+                          : "bg-gray-50 text-[#5A6B6C] border-gray-200"
                       }`}
                     >
                       Thuật ngữ
@@ -460,8 +460,8 @@ export function MinimalFlashcardPlayer({
                       onClick={() => setShowFrontFirst("def")}
                       className={`py-1.5 px-2 rounded-lg font-semibold text-center transition-all cursor-pointer border ${
                         showFrontFirst === "def"
-                          ? "bg-[#4255FF] text-white border-[#4255FF]"
-                          : "bg-gray-50 text-[#586380] border-gray-200"
+                          ? "bg-[#0D6153] text-white border-[#0D6153]"
+                          : "bg-gray-50 text-[#5A6B6C] border-gray-200"
                       }`}
                     >
                       Định nghĩa
@@ -471,7 +471,7 @@ export function MinimalFlashcardPlayer({
 
                 {/* Tốc độ trình chiếu */}
                 <div>
-                  <span className="block font-medium text-[#1A1D28] mb-1.5">
+                  <span className="block font-medium text-[#1E2E4A] mb-1.5">
                     Tốc độ trình chiếu tự động:
                   </span>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -482,8 +482,8 @@ export function MinimalFlashcardPlayer({
                         onClick={() => setPlaySpeed(spd)}
                         className={`py-1 rounded-lg font-semibold text-center cursor-pointer border ${
                           playSpeed === spd
-                            ? "bg-[#4255FF] text-white border-[#4255FF]"
-                            : "bg-gray-50 text-[#586380] border-gray-200"
+                            ? "bg-[#0D6153] text-white border-[#0D6153]"
+                            : "bg-gray-50 text-[#5A6B6C] border-gray-200"
                         }`}
                       >
                         {spd}s
@@ -499,7 +499,7 @@ export function MinimalFlashcardPlayer({
         {/* Thanh tiến độ mỏng chạy ngang ở mép dưới header */}
         <div className="h-1 w-full bg-gray-200/80 rounded-full overflow-hidden">
           <div
-            className="h-full bg-[#4255FF] transition-all duration-300 ease-out"
+            className="h-full bg-[#0D6153] transition-all duration-300 ease-out"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
@@ -517,7 +517,7 @@ export function MinimalFlashcardPlayer({
           {/* Tấm thẻ Flashcard với Soft Neumorphism & Material Shadow */}
           <div
             onClick={handleFlip}
-            className="relative w-full h-full max-h-[460px] cursor-pointer transition-all duration-500 rounded-2xl sm:rounded-3xl border border-gray-200/70 dark:border-gray-800 p-5 sm:p-7 flex flex-col justify-between bg-white/95 dark:bg-[#1A1D28]/95 backdrop-blur-md"
+            className="relative w-full h-full max-h-[460px] cursor-pointer transition-all duration-500 rounded-2xl sm:rounded-3xl border border-gray-200/70 dark:border-gray-800 p-5 sm:p-7 flex flex-col justify-between bg-white/95 dark:bg-[#1E2E4A]/95 backdrop-blur-md"
             style={{
               boxShadow:
                 "0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03), 0 20px 25px -5px rgba(0, 0, 0, 0.03)",
@@ -532,9 +532,9 @@ export function MinimalFlashcardPlayer({
                   e.stopPropagation();
                   toggleStar(currentCard.id);
                 }}
-                className={`p-2 rounded-xl transition-transform duration-200 hover:scale-110 cursor-pointer ${
+                className={`p-2 rounded-2xl transition-transform duration-200 hover:scale-110 cursor-pointer ${
                   isStarred
-                    ? "text-[#FFCD1F]"
+                    ? "text-[#F2A93B]"
                     : "text-gray-300 hover:text-gray-400"
                 }`}
                 title={isStarred ? "Bỏ gắn sao" : "Gắn sao thẻ khó"}
@@ -548,7 +548,7 @@ export function MinimalFlashcardPlayer({
               </button>
 
               {/* Tag phân loại mặt trước/sau */}
-              <span className="text-[11px] font-semibold text-[#586380] uppercase tracking-wider px-2.5 py-1 rounded-full bg-gray-100">
+              <span className="text-[11px] font-semibold text-[#5A6B6C] uppercase tracking-wider px-2.5 py-1 rounded-full bg-gray-100">
                 {showingTerm ? "Thuật ngữ" : "Định nghĩa"}
               </span>
 
@@ -559,7 +559,7 @@ export function MinimalFlashcardPlayer({
                   e.stopPropagation();
                   playAudio(showingTerm ? currentCard.word : currentCard.translation);
                 }}
-                className="p-2 rounded-xl text-[#586380] hover:text-[#4255FF] hover:bg-gray-100/80 transition-all cursor-pointer"
+                className="p-2 rounded-2xl text-[#5A6B6C] hover:text-[#0D6153] hover:bg-gray-100/80 transition-all cursor-pointer"
                 title="Nghe phát âm chuẩn (R)"
               >
                 <svg
@@ -585,28 +585,28 @@ export function MinimalFlashcardPlayer({
                 <div className="space-y-3">
                   {/* Chữ Kanji nếu có */}
                   {currentCard.kanji && (
-                    <div className="text-4xl sm:text-6xl font-black font-jp text-[#1A1D28] tracking-wide">
+                    <div className="text-4xl sm:text-6xl font-black font-jp text-[#1E2E4A] tracking-wide">
                       {currentCard.kanji}
                     </div>
                   )}
 
                   {/* Từ chính (Hiragana hoặc English) */}
                   <div
-                    className={`${termFontSize} font-bold text-[#1A1D28] leading-tight`}
+                    className={`${termFontSize} font-bold text-[#1E2E4A] leading-tight`}
                   >
                     {currentCard.word}
                   </div>
 
                   {/* Phiên âm Romaji / IPA */}
                   {(currentCard.romaji || currentCard.phonetic) && (
-                    <div className="text-sm sm:text-base font-mono font-medium text-[#586380]">
+                    <div className="text-sm sm:text-base font-mono font-medium text-[#5A6B6C]">
                       /{currentCard.romaji || currentCard.phonetic}/
                     </div>
                   )}
 
                   {/* Loại từ nếu có */}
                   {currentCard.partOfSpeech && (
-                    <span className="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-md bg-gray-100 text-[#586380]">
+                    <span className="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-md bg-gray-100 text-[#5A6B6C]">
                       {currentCard.partOfSpeech}
                     </span>
                   )}
@@ -616,22 +616,22 @@ export function MinimalFlashcardPlayer({
                 <div className="space-y-4 max-w-lg">
                   {/* Nghĩa tiếng Việt */}
                   <div
-                    className={`${defFontSize} font-bold text-[#4255FF] leading-snug`}
+                    className={`${defFontSize} font-bold text-[#0D6153] leading-snug`}
                   >
                     {currentCard.translation}
                   </div>
 
                   {/* Giải thích / Định nghĩa thêm */}
                   {currentCard.definition && (
-                    <p className="text-xs sm:text-sm text-[#586380] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#5A6B6C] leading-relaxed">
                       {currentCard.definition}
                     </p>
                   )}
 
                   {/* Ví dụ thực tế */}
                   {currentCard.example && (
-                    <div className="p-3 rounded-xl bg-gray-50 border border-gray-200/60 text-xs sm:text-sm text-[#1A1D28] text-left leading-relaxed">
-                      <span className="font-bold text-[#4255FF] block mb-0.5">
+                    <div className="p-3 rounded-2xl bg-gray-50 border border-gray-200/60 text-xs sm:text-sm text-[#1E2E4A] text-left leading-relaxed">
+                      <span className="font-bold text-[#0D6153] block mb-0.5">
                         Ví dụ:
                       </span>
                       {currentCard.example}
@@ -647,13 +647,13 @@ export function MinimalFlashcardPlayer({
             </div>
 
             {/* Hint nhỏ ở sát mép dưới thẻ */}
-            <div className="flex items-center justify-between text-[11px] text-[#586380] pt-2 border-t border-gray-100/80">
+            <div className="flex items-center justify-between text-[11px] text-[#5A6B6C] pt-2 border-t border-gray-100/80">
               <span className="hidden sm:inline">
                 Nhấp chuột hoặc bấm <kbd className="px-1.5 py-0.5 rounded bg-gray-100 border text-gray-700 font-mono">Space</kbd> để lật
               </span>
               <span className="sm:hidden">Chạm vào thẻ để lật</span>
 
-              <span className="text-[#586380] font-mono">
+              <span className="text-[#5A6B6C] font-mono">
                 {safeIndex + 1} / {activeList.length}
               </span>
             </div>
@@ -673,10 +673,10 @@ export function MinimalFlashcardPlayer({
             <button
               type="button"
               onClick={() => setAutoPlay(!autoPlay)}
-              className={`p-2.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer border ${
+              className={`p-2.5 sm:px-3.5 sm:py-2 rounded-2xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer border ${
                 autoPlay
-                  ? "bg-[#23B26D] text-white border-[#23B26D] shadow-sm"
-                  : "bg-white text-[#586380] hover:text-[#1A1D28] border-gray-200 shadow-xs"
+                  ? "bg-[#0D6153] text-white border-[#0D6153] shadow-sm"
+                  : "bg-white text-[#5A6B6C] hover:text-[#1E2E4A] border-gray-200 shadow-xs"
               }`}
               title="Tự động lật thẻ (Slideshow)"
             >
@@ -693,14 +693,14 @@ export function MinimalFlashcardPlayer({
             <button
               type="button"
               onClick={handlePrev}
-              className="w-11 h-11 rounded-2xl bg-white border border-gray-200 shadow-xs text-[#586380] hover:text-[#1A1D28] hover:bg-gray-50 flex items-center justify-center text-lg font-bold transition-all hover:scale-105 active:scale-95 cursor-pointer"
+              className="w-11 h-11 rounded-2xl bg-white border border-gray-200 shadow-xs text-[#5A6B6C] hover:text-[#1E2E4A] hover:bg-gray-50 flex items-center justify-center text-lg font-bold transition-all hover:scale-105 active:scale-95 cursor-pointer"
               title="Thẻ trước (Mũi tên trái)"
             >
               ‹
             </button>
 
             {/* Tiến độ thẻ trung tâm */}
-            <div className="text-xs font-bold font-mono text-[#1A1D28] px-3 py-2 bg-white rounded-xl border border-gray-200 shadow-xs min-w-[70px] text-center">
+            <div className="text-xs font-bold font-mono text-[#1E2E4A] px-3 py-2 bg-white rounded-2xl border border-gray-200 shadow-xs min-w-[70px] text-center">
               {safeIndex + 1} / {activeList.length}
             </div>
 
@@ -708,7 +708,7 @@ export function MinimalFlashcardPlayer({
             <button
               type="button"
               onClick={handleNext}
-              className="w-12 h-12 rounded-2xl bg-[#4255FF] text-white shadow-md shadow-[#4255FF]/25 hover:bg-[#3344dd] flex items-center justify-center text-xl font-bold transition-all hover:scale-105 active:scale-95 cursor-pointer"
+              className="w-12 h-12 rounded-2xl bg-[#0D6153] text-white shadow-md shadow-[#0D6153]/25 hover:bg-[#0A4D42] flex items-center justify-center text-xl font-bold transition-all hover:scale-105 active:scale-95 cursor-pointer"
               title="Thẻ kế tiếp (Mũi tên phải)"
             >
               ›
@@ -721,10 +721,10 @@ export function MinimalFlashcardPlayer({
             <button
               type="button"
               onClick={handleShuffleToggle}
-              className={`p-2.5 rounded-xl border text-sm transition-all cursor-pointer ${
+              className={`p-2.5 rounded-2xl border text-sm transition-all cursor-pointer ${
                 isShuffled
-                  ? "bg-[#4255FF] text-white border-[#4255FF] shadow-xs"
-                  : "bg-white text-[#586380] hover:text-[#1A1D28] border-gray-200 shadow-xs"
+                  ? "bg-[#0D6153] text-white border-[#0D6153] shadow-xs"
+                  : "bg-white text-[#5A6B6C] hover:text-[#1E2E4A] border-gray-200 shadow-xs"
               }`}
               title="Xáo trộn ngẫu nhiên thứ tự thẻ"
             >
@@ -735,7 +735,7 @@ export function MinimalFlashcardPlayer({
             <button
               type="button"
               onClick={toggleFullscreen}
-              className="p-2.5 rounded-xl bg-white border border-gray-200 text-[#586380] hover:text-[#1A1D28] shadow-xs text-sm transition-all cursor-pointer hidden sm:block"
+              className="p-2.5 rounded-2xl bg-white border border-gray-200 text-[#5A6B6C] hover:text-[#1E2E4A] shadow-xs text-sm transition-all cursor-pointer hidden sm:block"
               title="Toàn màn hình (F)"
             >
               {isFullscreen ? "🗗" : "⛶"}
@@ -747,9 +747,9 @@ export function MinimalFlashcardPlayer({
       {/* Modal Phím tắt trợ giúp */}
       {showShortcutsHelp && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/30 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-gray-200 space-y-4">
+          <div className="bg-white rounded-3xl p-6 max-w-sm w-full shadow-sm border border-gray-200 space-y-4">
             <div className="flex items-center justify-between border-b pb-3">
-              <h3 className="text-base font-bold text-[#1A1D28]">
+              <h3 className="text-base font-bold text-[#1E2E4A]">
                 ⌨️ Phím tắt bàn phím
               </h3>
               <button
@@ -763,37 +763,37 @@ export function MinimalFlashcardPlayer({
 
             <div className="space-y-2.5 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[#586380]">Lật mặt thẻ</span>
+                <span className="text-[#5A6B6C]">Lật mặt thẻ</span>
                 <kbd className="px-2 py-1 rounded bg-gray-100 font-mono font-bold">
                   Space / Enter
                 </kbd>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#586380]">Thẻ tiếp theo</span>
+                <span className="text-[#5A6B6C]">Thẻ tiếp theo</span>
                 <kbd className="px-2 py-1 rounded bg-gray-100 font-mono font-bold">
                   → / D
                 </kbd>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#586380]">Thẻ trước đó</span>
+                <span className="text-[#5A6B6C]">Thẻ trước đó</span>
                 <kbd className="px-2 py-1 rounded bg-gray-100 font-mono font-bold">
                   ← / A
                 </kbd>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#586380]">Nghe phát âm</span>
+                <span className="text-[#5A6B6C]">Nghe phát âm</span>
                 <kbd className="px-2 py-1 rounded bg-gray-100 font-mono font-bold">
                   R
                 </kbd>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#586380]">Gắn sao thẻ khó</span>
+                <span className="text-[#5A6B6C]">Gắn sao thẻ khó</span>
                 <kbd className="px-2 py-1 rounded bg-gray-100 font-mono font-bold">
                   S
                 </kbd>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#586380]">Toàn màn hình</span>
+                <span className="text-[#5A6B6C]">Toàn màn hình</span>
                 <kbd className="px-2 py-1 rounded bg-gray-100 font-mono font-bold">
                   F
                 </kbd>

@@ -12,9 +12,9 @@ interface AddCardFormProps {
   folderLanguage?: string;
 }
 
-const labelClass = "mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#586380]";
+const labelClass = "mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#5A6B6C]";
 const baseInput =
-  "w-full rounded-xl border border-[#E2E4E9] bg-white px-3.5 text-[#1A1D28] outline-none transition-all placeholder:text-[#939BB4] focus:border-[#4255FF] focus:ring-2 focus:ring-[#4255FF]/10 text-sm";
+  "w-full rounded-2xl border border-[#EAE4D7] bg-white px-3.5 text-[#1E2E4A] outline-none transition-all placeholder:text-[#7F8E8F] focus:border-[#0D6153] focus:ring-2 focus:ring-[#0D6153]/10 text-sm";
 
 export function AddCardForm({ onSubmit, onClose, folderLanguage = "japanese" }: AddCardFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
@@ -60,13 +60,13 @@ export function AddCardForm({ onSubmit, onClose, folderLanguage = "japanese" }: 
     <form
       ref={formRef}
       onSubmit={handleSubmit}
-      className="animate-fade-in relative mb-6 rounded-2xl border border-[#E2E4E9] bg-white p-5 sm:p-7 shadow-lg"
+      className="animate-fade-in relative mb-6 rounded-2xl border border-[#EAE4D7] bg-white p-5 sm:p-7 shadow-none"
     >
       {onClose && (
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-lg text-[#586380] hover:bg-[#EDEFF4] hover:text-[#1A1D28] transition-all cursor-pointer z-10"
+          className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-lg text-[#5A6B6C] hover:bg-[#E4F1ED] hover:text-[#1E2E4A] transition-all cursor-pointer z-10"
           title="Đóng form"
           aria-label="Đóng form thêm thẻ"
         >
@@ -76,12 +76,12 @@ export function AddCardForm({ onSubmit, onClose, folderLanguage = "japanese" }: 
         </button>
       )}
 
-      <div className="border-b border-[#E2E4E9] pb-3 mb-5">
-        <h3 className="text-lg font-bold text-[#1A1D28] flex items-center gap-2">
+      <div className="border-b border-[#EAE4D7] pb-3 mb-5">
+        <h3 className="text-lg font-bold text-[#1E2E4A] flex items-center gap-2">
           <span>{isJapanese ? "🇯🇵" : "🇬🇧"}</span>
           <span>{isJapanese ? "Thêm Thẻ Tiếng Nhật Mới" : "Thêm Thẻ Từ Vựng Mới"}</span>
         </h3>
-        <p className="text-xs text-[#586380] mt-0.5">
+        <p className="text-xs text-[#5A6B6C] mt-0.5">
           {isJapanese
             ? "Cấu trúc chuẩn: Từ vựng (Kana) | Kanji | Furigana | Romaji | Loại từ | Nghĩa | Ngữ cảnh | Ví dụ (có dịch) | Hình ảnh"
             : "Nhập đầy đủ thông tin để flashcard hiển thị trực quan"}
@@ -132,7 +132,7 @@ export function AddCardForm({ onSubmit, onClose, folderLanguage = "japanese" }: 
               type="text"
               autoComplete="off"
               placeholder="/ˈæp.əl/"
-              className={`${baseInput} py-2.5 font-medium text-[#4255FF]`}
+              className={`${baseInput} py-2.5 font-medium text-[#0D6153]`}
             />
           </div>
         )}
@@ -163,7 +163,7 @@ export function AddCardForm({ onSubmit, onClose, folderLanguage = "japanese" }: 
                 type="text"
                 autoComplete="off"
                 placeholder="VD: sakura / taberu"
-                className={`${baseInput} py-2.5 font-medium text-[#4255FF] font-mono`}
+                className={`${baseInput} py-2.5 font-medium text-[#0D6153] font-mono`}
               />
             </div>
           </>
@@ -288,7 +288,7 @@ export function AddCardForm({ onSubmit, onClose, folderLanguage = "japanese" }: 
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 cursor-pointer rounded-xl border border-[#E2E4E9] bg-white py-3 text-sm font-bold text-[#586380] hover:bg-[#EDEFF4] transition-all"
+            className="flex-1 cursor-pointer rounded-2xl border border-[#EAE4D7] bg-white py-3 text-sm font-bold text-[#5A6B6C] hover:bg-[#E4F1ED] transition-all"
           >
             ✕ Hủy bỏ
           </button>
@@ -298,7 +298,7 @@ export function AddCardForm({ onSubmit, onClose, folderLanguage = "japanese" }: 
           disabled={submitting || imageBusy}
           className={`${
             onClose ? "flex-[2]" : "w-full"
-          } cursor-pointer rounded-xl bg-[#4255FF] py-3 text-sm font-bold text-white transition-all hover:bg-[#3344DD] active:scale-98 disabled:opacity-50`}
+          } cursor-pointer rounded-2xl bg-[#0D6153] py-3 text-sm font-bold text-white transition-all hover:bg-[#0A4D42] active:scale-98 disabled:opacity-50`}
         >
           {submitting ? "⏳ Đang lưu..." : imageBusy ? "🖼️ Chờ xử lý ảnh..." : "💾 Lưu Thẻ"}
         </button>

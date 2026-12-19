@@ -4,8 +4,10 @@ import { useState } from "react";
 import { createFolder } from "@/actions/folder-actions";
 
 const inputClass =
-  "w-full rounded-xl border border-[#E2E4E9] bg-white px-4 py-3 font-medium text-[#1A1D28] outline-none transition-all placeholder:text-[#939BB4] focus:border-[#4255FF] focus:ring-2 focus:ring-[#4255FF]/10 text-sm";
-const labelClass = "mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#586380]";
+  "w-full rounded-full border border-[#EAE4D7] bg-[#FDF9F0] px-5 py-3 font-medium text-[#1E2E4A] outline-none transition-all placeholder:text-[#7F8E8F] focus:border-[#0D6153] focus:bg-white text-sm";
+const textareaClass =
+  "w-full rounded-[20px] border border-[#EAE4D7] bg-[#FDF9F0] px-5 py-3 font-medium text-[#1E2E4A] outline-none transition-all placeholder:text-[#7F8E8F] focus:border-[#0D6153] focus:bg-white text-sm resize-none";
+const labelClass = "mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#5A6B6C]";
 
 export function CreateFolderSection({
   defaultLanguage = "japanese",
@@ -53,11 +55,11 @@ export function CreateFolderSection({
 
   return (
     <>
-      <div className="mb-8 flex justify-center">
+      <div className="mb-6 flex justify-center">
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="group relative inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#4255FF] px-7 py-3 text-sm font-bold text-white shadow-md shadow-[#4255FF]/20 transition-all duration-200 hover:bg-[#3344DD] hover:scale-105 active:scale-95"
+          className="group relative inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0D6153] px-7 py-3 text-sm sm:text-base font-bold text-white transition-all duration-200 hover:bg-[#0A4D42] active:scale-95"
         >
           <span>{open ? "✕ Đóng" : "＋ Tạo Thư Mục Mới"}</span>
         </button>
@@ -66,11 +68,11 @@ export function CreateFolderSection({
       {open && (
         <form
           onSubmit={handleSubmit}
-          className="animate-fade-in relative mx-auto mb-10 max-w-lg space-y-5 rounded-2xl border border-[#E2E4E9] bg-white p-6 sm:p-8 shadow-lg"
+          className="animate-fade-in relative mx-auto mb-8 max-w-lg space-y-5 rounded-[24px] border border-[#EAE4D7] bg-white p-6 sm:p-8"
         >
-          <div className="border-b border-[#E2E4E9] pb-3">
-            <h3 className="text-xl font-bold text-[#1A1D28]">Thêm Thư Mục Mới</h3>
-            <p className="text-xs text-[#586380] mt-0.5">Tạo không gian học tập cho chủ đề của bạn</p>
+          <div className="border-b border-[#EAE4D7] pb-3">
+            <h3 className="text-xl font-extrabold text-[#1E2E4A]">Thêm Thư Mục Mới</h3>
+            <p className="text-xs font-medium text-[#5A6B6C] mt-0.5">Tạo không gian học tập cho chủ đề của bạn</p>
           </div>
 
           <div>
@@ -79,10 +81,10 @@ export function CreateFolderSection({
               <button
                 type="button"
                 onClick={() => setLanguage("japanese")}
-                className={`flex items-center justify-center gap-2 rounded-xl border-2 py-2.5 px-3 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                className={`flex items-center justify-center gap-2 rounded-full py-2.5 px-4 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   language === "japanese"
-                    ? "border-red-500 bg-red-50 text-red-600"
-                    : "border-[#E2E4E9] bg-white text-[#586380] hover:bg-[#EDEFF4]"
+                    ? "bg-[#FCEAE2] text-[#1E2E4A] ring-2 ring-[#E07A5F]"
+                    : "bg-[#F4EFE3] text-[#5A6B6C] hover:bg-[#FCEAE2]/60"
                 }`}
               >
                 <span className="text-lg">🇯🇵</span> Tiếng Nhật
@@ -90,10 +92,10 @@ export function CreateFolderSection({
               <button
                 type="button"
                 onClick={() => setLanguage("english")}
-                className={`flex items-center justify-center gap-2 rounded-xl border-2 py-2.5 px-3 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                className={`flex items-center justify-center gap-2 rounded-full py-2.5 px-4 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   language === "english"
-                    ? "border-[#4255FF] bg-blue-50 text-[#4255FF]"
-                    : "border-[#E2E4E9] bg-white text-[#586380] hover:bg-[#EDEFF4]"
+                    ? "bg-[#E6F3FB] text-[#1E2E4A] ring-2 ring-[#0D6153]"
+                    : "bg-[#F4EFE3] text-[#5A6B6C] hover:bg-[#E6F3FB]/60"
                 }`}
               >
                 <span className="text-lg">🇬🇧</span> Tiếng Anh
@@ -103,7 +105,7 @@ export function CreateFolderSection({
 
           <div>
             <label className={labelClass} htmlFor="folder-name">
-              Tên thư mục <span className="text-red-500">*</span>
+              Tên thư mục <span className="text-[#E07A5F]">*</span>
             </label>
             <input
               id="folder-name"
@@ -129,7 +131,7 @@ export function CreateFolderSection({
                   ? "VD: Từ vựng giao tiếp, Kanji, ngữ cảnh & câu ví dụ..."
                   : "VD: Từ vựng chủ đề gia đình, giao tiếp cơ bản..."
               }
-              className={`${inputClass} resize-none`}
+              className={textareaClass}
             />
           </div>
 
@@ -143,7 +145,7 @@ export function CreateFolderSection({
           <button
             type="submit"
             disabled={submitting}
-            className="w-full cursor-pointer rounded-xl bg-[#4255FF] py-3 text-sm font-bold text-white transition-all duration-200 hover:bg-[#3344DD] active:scale-98 disabled:opacity-50"
+            className="w-full cursor-pointer rounded-full bg-[#0D6153] py-3.5 text-sm sm:text-base font-bold text-white transition-all duration-200 hover:bg-[#0A4D42] active:scale-98 disabled:opacity-50"
           >
             {submitting ? "⏳ Đang tạo..." : "✅ Lưu Thư Mục"}
           </button>

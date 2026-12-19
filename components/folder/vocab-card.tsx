@@ -134,7 +134,7 @@ function VocabCardBase({ card, isDue, onPlay, onDelete, onEdit, folderLanguage =
 
           {/* 5. Hình ảnh */}
           {card.imageUrl && (
-            <div className="mt-1 w-full h-32 sm:h-36 rounded-xl overflow-hidden border border-border/60 bg-black/10 flex items-center justify-center">
+            <div className="mt-1 w-full h-32 sm:h-36 rounded-2xl overflow-hidden border border-border/60 bg-black/10 flex items-center justify-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={card.imageUrl}
@@ -189,7 +189,7 @@ function VocabCardBase({ card, isDue, onPlay, onDelete, onEdit, folderLanguage =
                   e.stopPropagation();
                   setIsExpanded(false);
                 }}
-                className="text-xs font-bold text-[#586380] hover:text-[#4255FF] px-2 py-1 rounded-lg bg-surface hover:bg-surface-hover border border-border/50 transition-all cursor-pointer flex items-center gap-1"
+                className="text-xs font-bold text-[#5A6B6C] hover:text-[#0D6153] px-2 py-1 rounded-lg bg-surface hover:bg-surface-hover border border-border/50 transition-all cursor-pointer flex items-center gap-1"
                 title="Thu gọn thẻ"
               >
                 <span>Thu gọn</span>
@@ -200,7 +200,7 @@ function VocabCardBase({ card, isDue, onPlay, onDelete, onEdit, folderLanguage =
 
           {/* 2. Kanji (Kaji) */}
           {card.kanji && (
-            <div className="rounded-xl border border-sakura/25 bg-sakura/5 p-2.5">
+            <div className="rounded-2xl border border-sakura/25 bg-sakura/5 p-2.5">
               <span className="vocab-card-v2__label text-sakura-light mb-1">
                 🈁 Chữ Hán (Kanji)
               </span>
@@ -238,7 +238,7 @@ function VocabCardBase({ card, isDue, onPlay, onDelete, onEdit, folderLanguage =
           )}
 
           {/* 5. Nghĩa */}
-          <div className="rounded-xl border border-border/60 bg-surface/50 p-3">
+          <div className="rounded-2xl border border-border/60 bg-surface/50 p-3">
             <span className="vocab-card-v2__label mb-1">
               Nghĩa tiếng Việt
             </span>
@@ -249,7 +249,7 @@ function VocabCardBase({ card, isDue, onPlay, onDelete, onEdit, folderLanguage =
 
           {/* 6. Hình ảnh */}
           {card.imageUrl && (
-            <div className="rounded-xl overflow-hidden border border-border/70 bg-surface/40 p-2.5">
+            <div className="rounded-2xl overflow-hidden border border-border/70 bg-surface/40 p-2.5">
               <span className="vocab-card-v2__label mb-1.5 flex items-center gap-1.5">
                 <span>🖼️</span> Hình ảnh
               </span>
@@ -268,7 +268,7 @@ function VocabCardBase({ card, isDue, onPlay, onDelete, onEdit, folderLanguage =
 
           {/* 7. Ví dụ */}
           {exampleSentence && (
-            <div className="vocab-card-v2__example rounded-xl border border-indigo/25 bg-indigo/5 p-3">
+            <div className="vocab-card-v2__example rounded-2xl border border-indigo/25 bg-indigo/5 p-3">
               <span className="vocab-card-v2__label text-indigo-light mb-1 flex items-center gap-1">
                 <span>💬</span> Ví dụ
               </span>
@@ -280,7 +280,7 @@ function VocabCardBase({ card, isDue, onPlay, onDelete, onEdit, folderLanguage =
 
           {/* 8. Có dịch nghĩa */}
           {exampleMeaning && (
-            <div className="rounded-xl border border-emerald/25 bg-emerald/5 p-3">
+            <div className="rounded-2xl border border-emerald/25 bg-emerald/5 p-3">
               <span className="vocab-card-v2__label text-emerald-light mb-1 flex items-center gap-1">
                 <span>📝</span> Có dịch nghĩa
               </span>
@@ -292,7 +292,7 @@ function VocabCardBase({ card, isDue, onPlay, onDelete, onEdit, folderLanguage =
 
           {/* 9. Ngữ cảnh */}
           {card.definition && (
-            <div className="vocab-card-v2__definition rounded-xl border border-border/60 bg-surface/40 p-3">
+            <div className="vocab-card-v2__definition rounded-2xl border border-border/60 bg-surface/40 p-3">
               <span className="vocab-card-v2__label mb-1 flex items-center gap-1">
                 <span>💡</span> Ngữ cảnh &amp; Sắc thái
               </span>

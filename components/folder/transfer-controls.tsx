@@ -55,9 +55,9 @@ export function TransferControls({
   };
 
   return (
-    <div className="rounded-xl border border-[#E2E4E9] bg-white p-3 space-y-2.5 shadow-xs">
-      <p className="text-xs font-semibold text-[#586380]">
-        Đã chọn <span className="font-bold text-[#4255FF]">{selectedCards.length}</span> thẻ
+    <div className="rounded-2xl border border-[#EAE4D7] bg-white p-3 space-y-2.5 shadow-xs">
+      <p className="text-xs font-semibold text-[#5A6B6C]">
+        Đã chọn <span className="font-bold text-[#0D6153]">{selectedCards.length}</span> thẻ
       </p>
 
       {/* Danh sách từ đã chọn */}
@@ -65,7 +65,7 @@ export function TransferControls({
         {selectedCards.map((c) => (
           <span
             key={c.id}
-            className="rounded-md bg-[#EDEFF4] px-2 py-0.5 text-[11px] font-bold text-[#1A1D28]"
+            className="rounded-md bg-[#E4F1ED] px-2 py-0.5 text-[11px] font-bold text-[#1E2E4A]"
           >
             {c.word}
           </span>
@@ -76,7 +76,7 @@ export function TransferControls({
       <select
         value={targetFolderId ?? ""}
         onChange={(e) => setTargetFolderId(Number(e.target.value) || null)}
-        className="w-full rounded-lg border border-[#E2E4E9] bg-white px-2.5 py-1.5 text-xs text-[#1A1D28] outline-none focus:border-[#4255FF]"
+        className="w-full rounded-lg border border-[#EAE4D7] bg-white px-2.5 py-1.5 text-xs text-[#1E2E4A] outline-none focus:border-[#0D6153]"
       >
         <option value="">— Chọn thư mục đích —</option>
         {folders.map((f) => (
@@ -94,7 +94,7 @@ export function TransferControls({
         type="button"
         onClick={handleTransfer}
         disabled={loading || !targetFolderId}
-        className="w-full cursor-pointer rounded-lg bg-[#4255FF] px-3 py-2 text-xs font-bold text-white transition-all hover:bg-[#3344DD] disabled:cursor-not-allowed disabled:opacity-50"
+        className="w-full cursor-pointer rounded-lg bg-[#0D6153] px-3 py-2 text-xs font-bold text-white transition-all hover:bg-[#0A4D42] disabled:cursor-not-allowed disabled:opacity-50"
       >
         {loading ? "Đang chuyển..." : `🚀 Chuyển ${selectedCards.length} thẻ`}
       </button>

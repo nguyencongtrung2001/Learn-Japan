@@ -13,8 +13,8 @@ interface EditCardModalProps {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-[#E2E4E9] bg-white px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#1A1D28] outline-none transition-all placeholder:text-[#939BB4] focus:border-[#4255FF] focus:ring-2 focus:ring-[#4255FF]/10";
-const labelClass = "mb-1 block text-xs font-bold uppercase tracking-wider text-[#586380]";
+  "w-full rounded-2xl border border-[#EAE4D7] bg-white px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#1E2E4A] outline-none transition-all placeholder:text-[#7F8E8F] focus:border-[#0D6153] focus:ring-2 focus:ring-[#0D6153]/10";
+const labelClass = "mb-1 block text-xs font-bold uppercase tracking-wider text-[#5A6B6C]";
 
 function EditCardFormContent({
   card,
@@ -74,17 +74,17 @@ function EditCardFormContent({
 
   return (
     <div
-      className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-[#E2E4E9] bg-white p-5 sm:p-7 shadow-2xl animate-scale-bounce"
+      className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-[#EAE4D7] bg-white p-5 sm:p-7 shadow-sm animate-scale-bounce"
       onClick={(e) => e.stopPropagation()}
     >
-      <div className="mb-5 flex items-center justify-between border-b border-[#E2E4E9] pb-3">
-        <h3 className="text-lg font-bold text-[#1A1D28] flex items-center gap-2">
+      <div className="mb-5 flex items-center justify-between border-b border-[#EAE4D7] pb-3">
+        <h3 className="text-lg font-bold text-[#1E2E4A] flex items-center gap-2">
           <span>✏️</span> {isJapanese ? "Chỉnh Sửa Thẻ Tiếng Nhật" : "Chỉnh Sửa Thẻ Từ Vựng"}
         </h3>
         <button
           type="button"
           onClick={onClose}
-          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#586380] hover:bg-[#EDEFF4] hover:text-[#1A1D28] transition-colors cursor-pointer"
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#5A6B6C] hover:bg-[#E4F1ED] hover:text-[#1E2E4A] transition-colors cursor-pointer"
           title="Đóng"
         >
           ✕
@@ -153,7 +153,7 @@ function EditCardFormContent({
                 value={romaji}
                 onChange={(e) => setRomaji(e.target.value)}
                 placeholder="VD: sakura / taberu"
-                className={`${inputClass} text-[#4255FF] font-mono`}
+                className={`${inputClass} text-[#0D6153] font-mono`}
               />
             </div>
           </div>
@@ -168,7 +168,7 @@ function EditCardFormContent({
               value={phonetic}
               onChange={(e) => setPhonetic(e.target.value)}
               placeholder="/ˈæp.əl/"
-              className={`${inputClass} text-[#4255FF]`}
+              className={`${inputClass} text-[#0D6153]`}
             />
           </div>
         )}
@@ -290,14 +290,14 @@ function EditCardFormContent({
           <button
             type="submit"
             disabled={saving || imageBusy}
-            className="flex-1 cursor-pointer rounded-xl bg-[#4255FF] py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs transition-all hover:bg-[#3344DD] active:scale-98 disabled:opacity-50"
+            className="flex-1 cursor-pointer rounded-2xl bg-[#0D6153] py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs transition-all hover:bg-[#0A4D42] active:scale-98 disabled:opacity-50"
           >
             {saving ? "⏳ Đang lưu..." : imageBusy ? "🖼️ Chờ xử lý ảnh..." : "💾 Lưu Thay Đổi"}
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="cursor-pointer rounded-xl border border-[#E2E4E9] bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-[#586380] hover:bg-[#EDEFF4]"
+            className="cursor-pointer rounded-2xl border border-[#EAE4D7] bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-[#5A6B6C] hover:bg-[#E4F1ED]"
           >
             Hủy
           </button>

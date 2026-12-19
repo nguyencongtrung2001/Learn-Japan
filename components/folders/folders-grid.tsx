@@ -41,16 +41,16 @@ export function FoldersGrid({ folders, language }: FoldersGridProps) {
   if (folders.length === 0) {
     const isJapanese = language === "japanese";
     return (
-      <div className="mx-auto max-w-md rounded-2xl border border-[#E2E4E9] bg-white py-16 px-6 text-center shadow-xs">
+      <div className="mx-auto max-w-md rounded-[24px] bg-[#E4F1ED] py-16 px-6 text-center">
         <div className="mb-3 text-4xl">{isJapanese ? "🇯🇵" : "🇬🇧"}</div>
-        <p className="font-bold text-[#1A1D28]">
+        <p className="font-extrabold text-[#1E2E4A]">
           {isJapanese
             ? "Chưa có bộ thẻ Tiếng Nhật nào"
             : language === "english"
             ? "Chưa có bộ thẻ Tiếng Anh nào"
             : "Chưa có thư mục nào"}
         </p>
-        <p className="mt-1 text-xs text-[#586380] leading-relaxed">
+        <p className="mt-1.5 text-xs sm:text-sm text-[#5A6B6C] leading-relaxed">
           {isJapanese
             ? "Bấm nút \"Tạo Thư Mục Mới\" để bắt đầu học Kanji, Furigana & Từ vựng!"
             : language === "english"
@@ -64,14 +64,14 @@ export function FoldersGrid({ folders, language }: FoldersGridProps) {
   return (
     <div className="space-y-6">
       {/* Bộ lọc trạng thái thư mục */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-[#E2E4E9] pb-3">
+      <div className="flex flex-wrap items-center gap-2 pb-1">
         <button
           type="button"
           onClick={() => setFilter("all")}
-          className={`cursor-pointer rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all ${
+          className={`cursor-pointer rounded-full px-4 py-2 text-xs font-bold transition-all ${
             filter === "all"
-              ? "bg-[#1A1D28] text-white shadow-xs"
-              : "bg-white hover:bg-[#EDEFF4] text-[#586380] hover:text-[#1A1D28] border border-[#E2E4E9]"
+              ? "bg-[#1E2E4A] text-white"
+              : "bg-white border border-[#EAE4D7] hover:bg-[#E4F1ED] text-[#5A6B6C] hover:text-[#0D6153]"
           }`}
         >
           Tất cả ({counts.all})
@@ -80,51 +80,51 @@ export function FoldersGrid({ folders, language }: FoldersGridProps) {
         <button
           type="button"
           onClick={() => setFilter("learning")}
-          className={`cursor-pointer inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all ${
+          className={`cursor-pointer inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-all ${
             filter === "learning"
-              ? "bg-[#4255FF] text-white shadow-xs"
-              : "bg-white hover:bg-blue-50 text-[#4255FF] border border-blue-200"
+              ? "bg-[#0D6153] text-white"
+              : "bg-[#E6F3FB] text-[#0D6153] hover:bg-[#d5eaf7]"
           }`}
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-[#4255FF]" />
+          <span className={`h-2 w-2 rounded-full ${filter === "learning" ? "bg-white" : "bg-[#0D6153]"}`} />
           <span>Đang học ({counts.learning})</span>
         </button>
 
         <button
           type="button"
           onClick={() => setFilter("completed")}
-          className={`cursor-pointer inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all ${
+          className={`cursor-pointer inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-all ${
             filter === "completed"
-              ? "bg-[#23B26D] text-white shadow-xs"
-              : "bg-white hover:bg-emerald-50 text-[#23B26D] border border-emerald-200"
+              ? "bg-[#0D6153] text-white"
+              : "bg-[#E4F1ED] text-[#0D6153] hover:bg-[#d2e8e1]"
           }`}
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-[#23B26D]" />
+          <span className={`h-2 w-2 rounded-full ${filter === "completed" ? "bg-white" : "bg-[#0D6153]"}`} />
           <span>Đã hoàn thành ({counts.completed})</span>
         </button>
 
         <button
           type="button"
           onClick={() => setFilter("not_started")}
-          className={`cursor-pointer inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all ${
+          className={`cursor-pointer inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-all ${
             filter === "not_started"
-              ? "bg-[#FFCD1F] text-[#1A1D28] shadow-xs"
-              : "bg-white hover:bg-amber-50 text-amber-700 border border-amber-200"
+              ? "bg-[#1E2E4A] text-white"
+              : "bg-[#FFF5D6] text-[#1E2E4A] hover:bg-[#fcecb8]"
           }`}
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-[#FFCD1F]" />
+          <span className={`h-2 w-2 rounded-full ${filter === "not_started" ? "bg-[#FFF5D6]" : "bg-[#F2A93B]"}`} />
           <span>Chưa học ({counts.not_started})</span>
         </button>
       </div>
 
       {filteredFolders.length === 0 ? (
-        <div className="rounded-2xl border-2 border-dashed border-[#E2E4E9] bg-white py-12 text-center">
-          <p className="text-sm font-semibold text-[#586380]">
+        <div className="rounded-[24px] border-2 border-dashed border-[#EAE4D7] bg-white py-12 text-center">
+          <p className="text-sm font-semibold text-[#5A6B6C]">
             Không có thư mục nào ở trạng thái này.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredFolders.map((folder) => (
             <FolderCard key={folder.id} folder={folder} />
           ))}

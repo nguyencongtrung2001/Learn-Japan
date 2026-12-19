@@ -40,33 +40,31 @@ export function QuizSelectMode({
 
   return (
     <div className="animate-fade-in-up mx-auto max-w-3xl px-4 py-8 sm:py-12">
-      <h1 className="mb-2 text-center text-3xl font-bold text-[#1A1D28]">Chọn Chế Độ</h1>
-      <p className="mb-10 text-center text-sm text-[#586380]">Học từ mới hoặc ôn tập từ đã học</p>
+      <h1 className="mb-2 text-center text-3xl font-bold text-[#1E2E4A]">Chọn Chế Độ</h1>
+      <p className="mb-10 text-center text-sm text-[#5A6B6C]">Học từ mới hoặc ôn tập từ đã học</p>
 
-      <div className="mx-auto grid max-w-2xl grid-cols-1 gap-6 sm:grid-cols-2">
+      <div className="mx-auto grid max-w-2xl grid-cols-1 gap-5 sm:grid-cols-2">
         {/* Card 1: Học từ mới */}
         <div
-          className={`flex flex-col justify-between rounded-2xl border border-[#E2E4E9] bg-white p-6 shadow-xs transition-all ${
-            newCount > 0
-              ? "hover:border-[#23B26D]/50 hover:shadow-md"
-              : "opacity-50"
+          className={`flex flex-col justify-between rounded-[24px] bg-[#E4F1ED] p-6 transition-all ${
+            newCount > 0 ? "hover:-translate-y-0.5" : "opacity-60"
           }`}
         >
           <div>
             <div className="mb-3 flex items-center justify-between">
               <span className="text-4xl">🌱</span>
               {newCount > 0 ? (
-                <span className="rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-xs font-bold text-[#23B26D]">
+                <span className="rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[#0D6153]">
                   {newCount} từ mới
                 </span>
               ) : (
-                <span className="rounded-lg bg-[#EDEFF4] px-2.5 py-0.5 text-xs text-[#586380]">
+                <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-bold text-[#5A6B6C]">
                   Đã hết từ mới
                 </span>
               )}
             </div>
-            <h3 className="mb-1 text-lg font-bold text-[#1A1D28]">Học từ mới</h3>
-            <p className="text-xs sm:text-sm text-[#586380] mb-4">
+            <h3 className="mb-1 text-lg font-extrabold text-[#1E2E4A]">Học từ mới</h3>
+            <p className="text-xs sm:text-sm font-medium text-[#5A6B6C] mb-5">
               {newCount > 0
                 ? `Gieo hạt ${newCount} từ vựng mới theo từng lô 5 từ (từ mức 🌰 đến 🌺).`
                 : "Tất cả từ đã được học! Thêm thẻ mới hoặc chọn ôn tập."}
@@ -77,10 +75,10 @@ export function QuizSelectMode({
             type="button"
             onClick={onStartLearn}
             disabled={newCount === 0}
-            className={`w-full cursor-pointer rounded-xl py-2.5 px-4 text-center text-xs sm:text-sm font-bold transition-all ${
+            className={`w-full cursor-pointer rounded-full py-3 px-5 text-center text-sm font-bold transition-all ${
               newCount > 0
-                ? "bg-[#23B26D] text-white shadow-xs hover:bg-[#1fa362] active:scale-98"
-                : "cursor-not-allowed bg-[#EDEFF4] text-[#939BB4]"
+                ? "bg-[#0D6153] text-white hover:bg-[#0A4D42] active:scale-98"
+                : "cursor-not-allowed bg-white/70 text-[#7F8E8F]"
             }`}
           >
             {newCount > 0 ? "Bắt đầu học (5 từ) →" : "Đã học hết"}
@@ -89,35 +87,31 @@ export function QuizSelectMode({
 
         {/* Card 2: Ôn tập & Luyện tập tự do */}
         <div
-          className={`flex flex-col justify-between rounded-2xl border border-[#E2E4E9] bg-white p-6 shadow-xs transition-all ${
-            isReviewFocused ? "border-[#4255FF] shadow-md ring-2 ring-[#4255FF]/10" : ""
-          } ${
-            learnedCount > 0
-              ? "hover:border-[#4255FF]/50 hover:shadow-md"
-              : "opacity-50"
-          }`}
+          className={`flex flex-col justify-between rounded-[24px] bg-[#FFF5D6] p-6 transition-all ${
+            isReviewFocused ? "ring-2 ring-[#0D6153]" : ""
+          } ${learnedCount > 0 ? "hover:-translate-y-0.5" : "opacity-60"}`}
         >
           <div>
             <div className="mb-3 flex items-center justify-between">
               <span className="text-4xl">{dueCount > 0 ? "💧" : "⚡"}</span>
               <div className="flex items-center gap-1.5 flex-wrap justify-end">
                 {dueCount > 0 && (
-                  <span className="rounded-lg bg-red-50 border border-red-200 px-2.5 py-0.5 text-xs font-bold text-red-600">
+                  <span className="rounded-full bg-[#FCEAE2] px-3 py-1 text-xs font-extrabold text-[#B84A32]">
                     💧 {dueCount} đến hạn
                   </span>
                 )}
                 {learnedCount > 0 && (
-                  <span className="rounded-lg bg-blue-50 border border-blue-200 px-2.5 py-0.5 text-xs font-bold text-[#4255FF]">
+                  <span className="rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[#0D6153]">
                     📚 {learnedCount} đã học
                   </span>
                 )}
               </div>
             </div>
 
-            <h3 className="mb-1 text-lg font-bold text-[#1A1D28]">
+            <h3 className="mb-1 text-lg font-extrabold text-[#1E2E4A]">
               {dueCount > 0 ? "Ôn tập đến hạn & Tự do" : "⚡ Ôn tập tự do / Cấp tốc"}
             </h3>
-            <p className="text-xs sm:text-sm text-[#586380] mb-4">
+            <p className="text-xs sm:text-sm font-medium text-[#5A6B6C] mb-4">
               {dueCount > 0
                 ? `Tưới nước ${dueCount} hoa đến hạn và chủ động củng cố thêm từ vựng.`
                 : "Luyện tập tự do củng cố trí nhớ trước giờ kiểm tra ngay cả khi chưa đến hạn."}
@@ -126,9 +120,9 @@ export function QuizSelectMode({
             {/* Bộ chọn số lượng từ ôn tập */}
             {learnedCount > 0 && (
               <div className="mb-4">
-                <div className="mb-1.5 flex items-center justify-between text-xs font-semibold text-[#586380]">
+                <div className="mb-2 flex items-center justify-between text-xs font-bold text-[#5A6B6C]">
                   <span>Số lượng từ ôn tập:</span>
-                  <span className="text-[#4255FF] font-bold">
+                  <span className="text-[#0D6153] font-extrabold">
                     {cramLimit === "all" ? `Tất cả (${learnedCount})` : `${cramLimit} từ`}
                   </span>
                 </div>
@@ -142,12 +136,12 @@ export function QuizSelectMode({
                         type="button"
                         disabled={isUnavailable}
                         onClick={() => setCramLimit(opt.value)}
-                        className={`rounded-lg py-1.5 px-1 text-xs font-bold transition-all ${
+                        className={`rounded-full py-1.5 px-1 text-xs font-bold transition-all cursor-pointer ${
                           isSelected
-                            ? "bg-[#4255FF] text-white shadow-xs"
+                            ? "bg-[#1E2E4A] text-white"
                             : isUnavailable
-                            ? "cursor-not-allowed bg-[#F6F7FB] text-[#939BB4] line-through"
-                            : "bg-[#EDEFF4] text-[#586380] hover:bg-[#E2E4E9] hover:text-[#1A1D28]"
+                            ? "cursor-not-allowed bg-white/50 text-[#7F8E8F] line-through"
+                            : "bg-white text-[#1E2E4A] hover:bg-[#E4F1ED]"
                         }`}
                       >
                         {opt.label}
@@ -159,7 +153,7 @@ export function QuizSelectMode({
             )}
 
             {/* Ghi chú chế độ an toàn */}
-            <div className="mb-4 flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs text-[#23B26D] border border-emerald-200">
+            <div className="mb-5 flex items-center gap-1.5 rounded-2xl bg-white/80 px-3 py-2 text-xs text-[#0D6153]">
               <span className="shrink-0">🛡️</span>
               <span>
                 <strong>Chế độ an toàn:</strong> Không phạt tụt cấp hoa khi ôn luyện tự do.
@@ -171,10 +165,10 @@ export function QuizSelectMode({
             type="button"
             onClick={() => onStartReview(cramLimit)}
             disabled={learnedCount === 0}
-            className={`w-full cursor-pointer rounded-xl py-2.5 px-4 text-center text-xs sm:text-sm font-bold transition-all ${
+            className={`w-full cursor-pointer rounded-full py-3 px-5 text-center text-sm font-bold transition-all ${
               learnedCount > 0
-                ? "bg-[#4255FF] text-white shadow-xs hover:bg-[#3344DD] active:scale-98"
-                : "cursor-not-allowed bg-[#EDEFF4] text-[#939BB4]"
+                ? "bg-[#1E2E4A] text-white hover:bg-[#2a3f63] active:scale-98"
+                : "cursor-not-allowed bg-white/70 text-[#7F8E8F]"
             }`}
           >
             {learnedCount > 0
@@ -188,7 +182,7 @@ export function QuizSelectMode({
         <button
           type="button"
           onClick={onBack}
-          className="cursor-pointer text-xs sm:text-sm font-semibold text-[#586380] transition-colors hover:text-[#1A1D28]"
+          className="cursor-pointer text-xs sm:text-sm font-semibold text-[#5A6B6C] transition-colors hover:text-[#1E2E4A]"
         >
           ← Quay lại thư mục
         </button>

@@ -290,10 +290,10 @@ export default function FolderDetail({ folder: initialFolder, initialCards, serv
                   setSelecting((v) => !v);
                   if (selecting) setSelectedIds(new Set());
                 }}
-                className={`w-full cursor-pointer rounded-xl border px-4 py-2.5 text-xs sm:text-sm font-bold transition-all ${
+                className={`w-full cursor-pointer rounded-2xl border px-4 py-2.5 text-xs sm:text-sm font-bold transition-all ${
                   selecting
-                    ? "border-red-200 bg-red-50 text-red-600 hover:bg-red-100"
-                    : "border-[#E2E4E9] bg-white text-[#586380] hover:bg-[#EDEFF4] hover:text-[#1A1D28]"
+                    ? "border-[#F3CFC1] bg-[#FCEAE2] text-red-600 hover:bg-red-100"
+                    : "border-[#EAE4D7] bg-white text-[#5A6B6C] hover:bg-[#E4F1ED] hover:text-[#1E2E4A]"
                 }`}
               >
                 {selecting ? "✖️ Hủy chọn" : "🔀 Chọn để chuyển"}
@@ -323,10 +323,10 @@ export default function FolderDetail({ folder: initialFolder, initialCards, serv
             <button
               type="button"
               onClick={() => setEditing((v) => !v)}
-              className={`inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition-all ${
+              className={`inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold transition-all ${
                 editing
-                  ? "border border-red-200 bg-red-50 text-red-600 hover:bg-red-100"
-                  : "border border-[#E2E4E9] bg-white text-[#586380] hover:bg-[#EDEFF4] hover:text-[#1A1D28]"
+                  ? "border border-[#F3CFC1] bg-[#FCEAE2] text-red-600 hover:bg-red-100"
+                  : "border border-[#EAE4D7] bg-white text-[#5A6B6C] hover:bg-[#E4F1ED] hover:text-[#1E2E4A]"
               }`}
             >
               {editing ? "❌ Hủy chỉnh sửa" : "✏️ Chỉnh sửa Thư Mục"}

@@ -36,14 +36,14 @@ export function LanguageSelector() {
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#E2E4E9] bg-white text-xs font-bold text-[#1A1D28] hover:bg-[#EDEFF4] transition-all cursor-pointer shadow-xs"
+        className="flex items-center gap-1.5 px-3 py-2 rounded-full border border-[#EAE4D7] bg-white text-xs font-bold text-[#1E2E4A] hover:bg-[#E4F1ED] transition-all cursor-pointer"
         aria-label={t("lang", "select")}
         aria-expanded={isOpen}
       >
         <span className="text-base leading-none">{currentLang.flag}</span>
-        <span className="hidden sm:inline font-semibold">{currentLang.nativeLabel}</span>
+        <span className="hidden sm:inline font-bold">{currentLang.nativeLabel}</span>
         <svg
-          className={`w-3.5 h-3.5 text-[#586380] transition-transform duration-200 ${
+          className={`w-3.5 h-3.5 text-[#5A6B6C] transition-transform duration-200 ${
             isOpen ? "rotate-180" : ""
           }`}
           fill="none"
@@ -55,12 +55,12 @@ export function LanguageSelector() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-full mt-1.5 z-50 w-48 rounded-2xl border border-[#E2E4E9] bg-white p-1.5 shadow-xl animate-fade-in text-xs">
-          <div className="px-2.5 py-1.5 text-[11px] font-bold text-[#586380] border-b border-[#E2E4E9] mb-1">
+        <div className="absolute right-0 top-full mt-2 z-50 w-48 rounded-[20px] border border-[#EAE4D7] bg-white p-2 animate-fade-in text-xs shadow-sm">
+          <div className="px-3 py-1.5 text-[11px] font-bold text-[#5A6B6C] border-b border-[#EAE4D7] mb-1">
             {t("lang", "select")}
           </div>
 
-          <div className="space-y-0.5">
+          <div className="space-y-1">
             {LANGUAGES.map((lang) => {
               const isSelected = lang.code === language;
               return (
@@ -68,10 +68,10 @@ export function LanguageSelector() {
                   key={lang.code}
                   type="button"
                   onClick={() => handleSelect(lang.code)}
-                  className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-left transition-all cursor-pointer ${
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-full text-left transition-all cursor-pointer ${
                     isSelected
-                      ? "bg-[#4255FF]/10 text-[#4255FF] font-bold"
-                      : "text-[#1A1D28] hover:bg-[#EDEFF4] font-medium"
+                      ? "bg-[#E4F1ED] text-[#0D6153] font-bold"
+                      : "text-[#1E2E4A] hover:bg-[#FDF9F0] font-semibold"
                   }`}
                 >
                   <span className="flex items-center gap-2">
@@ -79,7 +79,7 @@ export function LanguageSelector() {
                     <span>{lang.label}</span>
                   </span>
                   {isSelected && (
-                    <span className="text-[#4255FF] text-xs font-bold">✓</span>
+                    <span className="text-[#0D6153] text-xs font-extrabold">✓</span>
                   )}
                 </button>
               );

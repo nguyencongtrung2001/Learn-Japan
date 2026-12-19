@@ -1,11 +1,12 @@
-export function AppLogo({ className = "w-8 h-8" }: { className?: string }) {
+export function AppLogo({ className = "w-9 h-9" }: { className?: string }) {
   return (
     <div
-      className={`${className} rounded-xl bg-[#4255FF] flex items-center justify-center text-white font-black select-none`}
-      style={{ fontSize: "clamp(14px, 60%, 22px)" }}
-      aria-label="Q Logo"
+      className={`${className} rounded-2xl bg-[#0D6153] flex items-center justify-center text-white font-black select-none relative`}
+      style={{ fontSize: "clamp(14px, 55%, 20px)" }}
+      aria-label="NihonMochi Logo"
     >
-      Q
+      M
+      <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#FFF5D6] border-2 border-[#FDF9F0]" />
     </div>
   );
 }
