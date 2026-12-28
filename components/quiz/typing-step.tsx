@@ -12,14 +12,21 @@ interface TypingStepProps {
   feedback: Feedback;
   onSubmit: (value: string) => void;
   onTimeout: () => void;
+  disableTimer?: boolean;
 }
 
 /**
  * State của ô nhập nằm trong component; cha gắn `key={item.uid}` nên mỗi câu hỏi
  * mount mới → tự reset + autoFocus (không cần useEffect/setTimeout để focus).
- * Thời hạn trả lời dạng viết: 20s.
+ * Tiếng Anh: 20s. Tiếng Nhật: không giới hạn thời gian.
  */
-export function TypingStep({ card, feedback, onSubmit, onTimeout }: TypingStepProps) {
+export function TypingStep({
+  card,
+  feedback,
+  onSubmit,
+  onTimeout,
+  disableTimer = false,
+}: TypingStepProps) {
   const [value, setValue] = useState("");
   const [showHint, setShowHint] = useState(false);
   const [revealLevel, setRevealLevel] = useState(1);
@@ -70,18 +77,20 @@ export function TypingStep({ card, feedback, onSubmit, onTimeout }: TypingStepPr
 
   return (
     <div className="w-full max-w-xl space-y-3">
-      {/* Thanh đếm ngược thời gian (Process lùi lại 20 giây cho đáp án viết) */}
-      <div className="mx-auto w-full max-w-xl">
-        <QuizTimerBar
-          totalSeconds={20}
-          isPaused={answered}
-          onTimeout={handleTimeout}
-          isTimedOut={timedOut}
-        />
-      </div>
+      {/* Thanh đếm ngược thời gian (Tiếng Anh: 20s, Tiếng Nhật: không giới hạn) */}
+      {!disableTimer && (
+        <div className="mx-auto w-full max-w-xl">
+          <QuizTimerBar
+            totalSeconds={20}
+            isPaused={answered}
+            onTimeout={handleTimeout}
+            isTimedOut={timedOut}
+          />
+        </div>
+      )}
 
       <QuestionPanel feedback={feedback} className="max-w-xl p-5 sm:p-7 shadow-none">
-        {timedOut && (
+        {!disableTimer && timedOut && (
           <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-rose/40 bg-rose/10 px-3 py-1 text-xs font-bold text-rose animate-bounce">
             <span>⏰ Hết thời gian viết đáp án (20s)!</span>
           </div>

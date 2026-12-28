@@ -96,6 +96,7 @@ export default function QuizSession({
             feedback={feedback}
             onSubmit={quiz.submitTyping}
             onTimeout={quiz.handleTimeout}
+            disableTimer={folderLanguage === "japanese"}
           />
         )}
       </div>

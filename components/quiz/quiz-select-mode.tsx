@@ -39,11 +39,13 @@ export function QuizSelectMode({
   const isReviewFocused = initialMode === "review";
 
   return (
-    <div className="animate-fade-in-up mx-auto max-w-3xl px-4 py-8 sm:py-12">
-      <h1 className="mb-2 text-center text-3xl font-bold text-[#1E2E4A]">Chọn Chế Độ</h1>
-      <p className="mb-10 text-center text-sm text-[#5A6B6C]">Học từ mới hoặc ôn tập từ đã học</p>
+    <div className="animate-fade-in-up mx-auto flex h-[calc(100dvh-4rem)] max-h-[calc(100dvh-4rem)] max-w-3xl flex-col items-center justify-center overflow-hidden px-4 py-3 sm:py-4">
+      <div className="mb-5 text-center sm:mb-6">
+        <h1 className="mb-1 text-2xl font-extrabold text-[#1E2E4A] sm:text-3xl">Chọn Chế Độ</h1>
+        <p className="text-xs text-[#5A6B6C] sm:text-sm">Học từ mới hoặc ôn tập từ đã học</p>
+      </div>
 
-      <div className="mx-auto grid max-w-2xl grid-cols-1 gap-5 sm:grid-cols-2">
+      <div className="mx-auto grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         {/* Card 1: Học từ mới */}
         <div
           className={`flex flex-col justify-between rounded-[24px] bg-[#E4F1ED] p-6 transition-all ${
@@ -178,7 +180,7 @@ export function QuizSelectMode({
         </div>
       </div>
 
-      <div className="mt-8 text-center">
+      <div className="mt-5 text-center">
         <button
           type="button"
           onClick={onBack}
