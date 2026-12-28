@@ -1,6 +1,14 @@
-import { memo } from "react";
+import { memo, useMemo } from "react";
 import { VocabCard } from "./vocab-card";
 import { isCardDue, type CardListItem } from "@/lib/card-utils";
+import { MAX_GROWTH_LEVEL } from "@/lib/growth";
+
+/** Thứ tự hiển thị: Đang học (0) → Đã học (1) → Chưa học (2). */
+function getCardStatusRank(growthLevel: number): number {
+  if (growthLevel > 0 && growthLevel < MAX_GROWTH_LEVEL) return 0;
+  if (growthLevel >= MAX_GROWTH_LEVEL) return 1;
+  return 2;
+}
 
 interface VocabGridProps {
   cards: CardListItem[];
@@ -27,9 +35,15 @@ function VocabGridBase({
   toggleSelect,
   folderLanguage = "japanese",
 }: VocabGridProps) {
+  const sortedCards = useMemo(() => {
+    return [...cards].sort(
+      (a, b) => getCardStatusRank(a.growthLevel) - getCardStatusRank(b.growthLevel)
+    );
+  }, [cards]);
+
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {cards.map((card) => {
+      {sortedCards.map((card) => {
         const isSelected = selecting && selectedIds?.has(card.id);
         return (
           <div
