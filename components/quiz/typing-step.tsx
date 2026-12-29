@@ -218,10 +218,18 @@ export function TypingStep({
           type="text"
           value={value}
           onChange={(e) => setValue(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+              e.preventDefault();
+              if (value.trim() && !answered) {
+                onSubmit(value);
+              }
+            }
+          }}
           disabled={answered}
           autoComplete="off"
           spellCheck={false}
-          placeholder="Gõ đáp án của bạn (chỉ cần 1 đáp án)..."
+          placeholder="Gõ đáp án của bạn (nhấn Enter để kiểm tra)..."
           className={`w-full rounded-2xl border-2 bg-surface/50 px-6 py-5 text-center text-2xl sm:text-3xl font-bold text-foreground outline-none transition-all placeholder:text-foreground-muted/30 ${borderTone}`}
         />
         <button
@@ -229,7 +237,7 @@ export function TypingStep({
           disabled={!value.trim() || answered}
           className="w-full cursor-pointer rounded-2xl bg-indigo py-4 text-lg font-bold text-white transition-all hover:bg-indigo-light hover:shadow-lg hover:shadow-indigo/20 disabled:opacity-50 disabled:hover:shadow-none"
         >
-          Kiểm tra
+          Kiểm tra (Enter)
         </button>
       </form>
 

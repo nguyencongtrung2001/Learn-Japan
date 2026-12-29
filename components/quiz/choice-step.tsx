@@ -37,10 +37,10 @@ export function ChoiceStep({
 
   return (
     <div className="w-full max-w-2xl space-y-4">
-      {/* Thanh đếm ngược thời gian (Process lùi lại 8 giây) */}
+      {/* Thanh đếm ngược thời gian (Process lùi lại 20 giây) */}
       <div className="mx-auto w-full max-w-lg">
         <QuizTimerBar
-          totalSeconds={8}
+          totalSeconds={20}
           isPaused={answered}
           onTimeout={handleTimeout}
           isTimedOut={timedOut}
@@ -50,7 +50,7 @@ export function ChoiceStep({
       <QuestionPanel feedback={feedback} className="max-w-lg p-7 sm:p-10 shadow-none">
         {timedOut && (
           <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-rose/40 bg-rose/10 px-3 py-1 text-xs font-bold text-rose animate-bounce">
-            <span>⏰ Hết thời gian trả lời (8s)!</span>
+            <span>⏰ Hết thời gian trả lời (20s)!</span>
           </div>
         )}
 
