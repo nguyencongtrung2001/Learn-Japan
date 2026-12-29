@@ -86,6 +86,7 @@ export default function QuizSession({
             onSelect={quiz.selectOption}
             onPlay={quiz.playAudio}
             onTimeout={quiz.handleTimeout}
+            disableTimer={folderLanguage === "japanese"}
           />
         )}
 

@@ -13,9 +13,10 @@ interface ChoiceStepProps {
   onSelect: (option: string) => void;
   onPlay: (text: string) => void;
   onTimeout: () => void;
+  disableTimer?: boolean;
 }
 
-/** Dùng cho 3 dạng trắc nghiệm ABCD: Anh→Việt, Việt→Anh, Nghe chọn từ. Thời hạn: 8s. */
+/** Dùng cho 3 dạng trắc nghiệm ABCD: Anh→Việt, Việt→Anh, Nghe chọn từ. Tiếng Anh: 20s, Tiếng Nhật: không giới hạn. */
 export function ChoiceStep({
   item,
   feedback,
@@ -23,6 +24,7 @@ export function ChoiceStep({
   onSelect,
   onPlay,
   onTimeout,
+  disableTimer = false,
 }: ChoiceStepProps) {
   const { card } = item.word;
   const correctAnswer = getChoiceAnswer(item);
@@ -37,18 +39,20 @@ export function ChoiceStep({
 
   return (
     <div className="w-full max-w-2xl space-y-4">
-      {/* Thanh đếm ngược thời gian (Process lùi lại 20 giây) */}
-      <div className="mx-auto w-full max-w-lg">
-        <QuizTimerBar
-          totalSeconds={20}
-          isPaused={answered}
-          onTimeout={handleTimeout}
-          isTimedOut={timedOut}
-        />
-      </div>
+      {/* Thanh đếm ngược thời gian (Tiếng Anh: 20s, Tiếng Nhật: không giới hạn) */}
+      {!disableTimer && (
+        <div className="mx-auto w-full max-w-lg">
+          <QuizTimerBar
+            totalSeconds={20}
+            isPaused={answered}
+            onTimeout={handleTimeout}
+            isTimedOut={timedOut}
+          />
+        </div>
+      )}
 
       <QuestionPanel feedback={feedback} className="max-w-lg p-7 sm:p-10 shadow-none">
-        {timedOut && (
+        {!disableTimer && timedOut && (
           <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-rose/40 bg-rose/10 px-3 py-1 text-xs font-bold text-rose animate-bounce">
             <span>⏰ Hết thời gian trả lời (20s)!</span>
           </div>
