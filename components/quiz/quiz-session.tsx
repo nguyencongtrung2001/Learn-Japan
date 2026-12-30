@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useMemo } from "react";
 import { useQuizSession } from "@/hooks/use-quiz-session";
 import type { Card } from "@/db/schema";
 import { QuizSelectMode } from "./quiz-select-mode";
@@ -8,6 +9,7 @@ import { QuizTopBar } from "./quiz-top-bar";
 import { FlashcardStep } from "./flashcard-step";
 import { ChoiceStep } from "./choice-step";
 import { TypingStep } from "./typing-step";
+import { LearnedFlashcardMode } from "./learned-flashcard-mode";
 
 interface QuizSessionProps {
   folderId: number;
@@ -27,6 +29,22 @@ export default function QuizSession({
 }: QuizSessionProps) {
   const quiz = useQuizSession(folderId, initialCards, serverNow, folderLanguage);
   const { phase, currentItem, feedback } = quiz;
+  const [showLearnedFlashcard, setShowLearnedFlashcard] = useState(false);
+
+  const learnedCards = useMemo(() => {
+    const learned = initialCards.filter((c) => c.growthLevel > 0);
+    return learned.length > 0 ? learned : initialCards;
+  }, [initialCards]);
+
+  if (showLearnedFlashcard) {
+    return (
+      <LearnedFlashcardMode
+        cards={learnedCards}
+        onPlay={quiz.playAudio}
+        onExit={() => setShowLearnedFlashcard(false)}
+      />
+    );
+  }
 
   if (phase === "select-mode") {
     return (
@@ -36,6 +54,7 @@ export default function QuizSession({
         learnedCount={quiz.counts.learnedCount}
         onStartLearn={quiz.startLearn}
         onStartReview={quiz.startReview}
+        onStartFlashcard={() => setShowLearnedFlashcard(true)}
         onBack={quiz.goToFolder}
         initialMode={initialMode}
       />
@@ -86,7 +105,6 @@ export default function QuizSession({
             onSelect={quiz.selectOption}
             onPlay={quiz.playAudio}
             onTimeout={quiz.handleTimeout}
-            disableTimer={folderLanguage === "japanese"}
           />
         )}
 
@@ -96,6 +114,7 @@ export default function QuizSession({
             card={card}
             feedback={feedback}
             onSubmit={quiz.submitTyping}
+            onPlay={quiz.playAudio}
             onTimeout={quiz.handleTimeout}
             disableTimer={folderLanguage === "japanese"}
           />

@@ -315,7 +315,11 @@ export function isTypingCorrect(card: Card, input: string): boolean {
   }
 
   // 2. Kiểm tra khớp với phiên âm / Furigana / Romaji (hỗ trợ đắc lực cho học tiếng Nhật)
-  if (card.phonetic && checkAnswerMatch(rawInput, card.phonetic)) {
+  if (
+    (card.romaji && checkAnswerMatch(rawInput, card.romaji)) ||
+    (card.furigana && checkAnswerMatch(rawInput, card.furigana)) ||
+    (card.phonetic && checkAnswerMatch(rawInput, card.phonetic))
+  ) {
     return true;
   }
 

@@ -11,6 +11,7 @@ interface TypingStepProps {
   card: Card;
   feedback: Feedback;
   onSubmit: (value: string) => void;
+  onPlay?: (text: string) => void;
   onTimeout: () => void;
   disableTimer?: boolean;
 }
@@ -24,6 +25,7 @@ export function TypingStep({
   card,
   feedback,
   onSubmit,
+  onPlay,
   onTimeout,
   disableTimer = false,
 }: TypingStepProps) {
@@ -90,6 +92,18 @@ export function TypingStep({
       )}
 
       <QuestionPanel feedback={feedback} className="max-w-xl p-5 sm:p-7 shadow-none">
+        {onPlay && (
+          <button
+            type="button"
+            onClick={() => onPlay(card.word)}
+            className="absolute top-3.5 right-3.5 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#E6F3FB] text-lg text-[#0D6153] transition-all hover:scale-105 hover:bg-[#0D6153] hover:text-white active:scale-95"
+            title="Nghe phát âm"
+            aria-label="Nghe phát âm"
+          >
+            🔊
+          </button>
+        )}
+
         {!disableTimer && timedOut && (
           <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-rose/40 bg-rose/10 px-3 py-1 text-xs font-bold text-rose animate-bounce">
             <span>⏰ Hết thời gian viết đáp án (20s)!</span>
@@ -244,6 +258,11 @@ export function TypingStep({
       {feedback === "incorrect" && (
         <CorrectAnswer textClass="text-2xl sm:text-3xl font-bold text-foreground">
           <div>{card.word}</div>
+          {(card.romaji || card.phonetic) && (
+            <div className="mt-1 text-sm font-mono font-semibold text-[#0D6153]">
+              /{card.romaji || card.phonetic}/
+            </div>
+          )}
           {acceptableWords.length > 1 && (
             <div className="mt-1.5 text-xs font-normal text-foreground-muted">
               Chấp nhận bất kỳ đáp án nào:{" "}

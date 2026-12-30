@@ -8,6 +8,7 @@ interface QuizSelectModeProps {
   learnedCount: number;
   onStartLearn: () => void;
   onStartReview: (limit: number | "all") => void;
+  onStartFlashcard?: () => void;
   onBack: () => void;
   initialMode?: string;
 }
@@ -25,6 +26,7 @@ export function QuizSelectMode({
   learnedCount,
   onStartLearn,
   onStartReview,
+  onStartFlashcard,
   onBack,
   initialMode,
 }: QuizSelectModeProps) {
@@ -39,13 +41,13 @@ export function QuizSelectMode({
   const isReviewFocused = initialMode === "review";
 
   return (
-    <div className="animate-fade-in-up mx-auto flex h-[calc(100dvh-4rem)] max-h-[calc(100dvh-4rem)] max-w-3xl flex-col items-center justify-center overflow-hidden px-4 py-3 sm:py-4">
+    <div className="animate-fade-in-up mx-auto flex h-[calc(100dvh-4rem)] max-h-[calc(100dvh-4rem)] max-w-5xl flex-col items-center justify-center overflow-hidden px-4 py-3 sm:py-4">
       <div className="mb-5 text-center sm:mb-6">
         <h1 className="mb-1 text-2xl font-extrabold text-[#1E2E4A] sm:text-3xl">Chọn Chế Độ</h1>
-        <p className="text-xs text-[#5A6B6C] sm:text-sm">Học từ mới hoặc ôn tập từ đã học</p>
+        <p className="text-xs text-[#5A6B6C] sm:text-sm">Học từ mới, ôn tập hoặc xem Flashcard đầy đủ</p>
       </div>
 
-      <div className="mx-auto grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="mx-auto grid w-full max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3">
         {/* Card 1: Học từ mới */}
         <div
           className={`flex flex-col justify-between rounded-[24px] bg-[#E4F1ED] p-6 transition-all ${
@@ -178,6 +180,43 @@ export function QuizSelectMode({
               : "Chưa có từ nào đã học"}
           </button>
         </div>
+
+        {/* Card 3: Flashcard đầy đủ cho từ đã học */}
+        {onStartFlashcard && (
+          <div
+            className={`flex flex-col justify-between rounded-[24px] bg-[#E6F3FB] p-6 transition-all ${
+              learnedCount > 0 ? "hover:-translate-y-0.5" : "opacity-60"
+            }`}
+          >
+            <div>
+              <div className="mb-3 flex items-center justify-between">
+                <span className="text-4xl">🃏</span>
+                <span className="rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[#0D6153]">
+                  {learnedCount} từ đã học
+                </span>
+              </div>
+              <h3 className="mb-1 text-lg font-extrabold text-[#1E2E4A]">Flashcard Đầy Đủ</h3>
+              <p className="text-xs sm:text-sm font-medium text-[#5A6B6C] mb-5">
+                Hiển thị toàn bộ Kana, Kanji, Romaji, nghĩa, ví dụ và hình ảnh trên 1 thẻ — không cần lật qua lật lại.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={onStartFlashcard}
+              disabled={learnedCount === 0}
+              className={`w-full cursor-pointer rounded-full py-3 px-5 text-center text-sm font-bold transition-all ${
+                learnedCount > 0
+                  ? "bg-[#0D6153] text-white hover:bg-[#0A4D42] active:scale-98"
+                  : "cursor-not-allowed bg-white/70 text-[#7F8E8F]"
+              }`}
+            >
+              {learnedCount > 0
+                ? `Xem Flashcard (${learnedCount} từ) →`
+                : "Chưa có từ nào đã học"}
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="mt-5 text-center">
