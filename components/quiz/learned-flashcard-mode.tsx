@@ -1,8 +1,7 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useEffect } from "react";
 import type { Card } from "@/db/schema";
-import { FlashcardStep } from "./flashcard-step";
 
 interface LearnedFlashcardModeProps {
   cards: Card[];
@@ -11,45 +10,28 @@ interface LearnedFlashcardModeProps {
 }
 
 /**
- * Chế độ xem Flashcard đầy đủ cho các từ đã học:
- * - Hiển thị toàn bộ thông tin trên 1 mặt thẻ, không cần lật qua lật lại.
- * - Hỗ trợ nút Trước / Tiếp và phím mũi tên Trái / Phải.
+ * Chế độ Flashcard Đầy Đủ dạng lưới (grid) nhiều thẻ nhỏ:
+ * Mỗi thẻ hiển thị gọn gàng Kana, Romaji, Nghĩa và nút nghe phát âm.
  */
 export function LearnedFlashcardMode({
   cards,
   onPlay,
   onExit,
 }: LearnedFlashcardModeProps) {
-  const [index, setIndex] = useState(0);
-  const total = cards.length;
-  const currentCard = cards[index];
-
-  const handlePrev = useCallback(() => {
-    setIndex((prev) => (prev > 0 ? prev - 1 : total - 1));
-  }, [total]);
-
-  const handleNext = useCallback(() => {
-    setIndex((prev) => (prev < total - 1 ? prev + 1 : 0));
-  }, [total]);
-
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") handlePrev();
-      else if (e.key === "ArrowRight" || e.key === " ") {
-        e.preventDefault();
-        handleNext();
-      } else if (e.key === "Escape") {
-        onExit();
-      }
+      if (e.key === "Escape") onExit();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [handlePrev, handleNext, onExit]);
+  }, [onExit]);
 
-  if (!currentCard) {
+  if (cards.length === 0) {
     return (
       <div className="mx-auto flex h-[calc(100dvh-4rem)] max-w-xl flex-col items-center justify-center px-4 text-center">
-        <p className="text-base font-bold text-[#1E2E4A]">Chưa có từ đã học để xem Flashcard.</p>
+        <p className="text-base font-bold text-[#1E2E4A]">
+          Chưa có từ đã học để xem Flashcard.
+        </p>
         <button
           type="button"
           onClick={onExit}
@@ -61,63 +43,66 @@ export function LearnedFlashcardMode({
     );
   }
 
-  const progress = Math.round(((index + 1) / total) * 100);
-
   return (
-    <div className="mx-auto flex h-[calc(100dvh-4rem)] max-h-[calc(100dvh-4rem)] max-w-4xl flex-col overflow-hidden px-4 py-2.5 sm:py-3.5">
-      {/* Top bar */}
-      <div className="mb-2 shrink-0 space-y-2">
-        <div className="flex items-center justify-between gap-3 text-xs sm:text-sm font-bold text-[#5A6B6C]">
+    <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-6">
+      {/* Top header */}
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onExit}
-            className="cursor-pointer hover:text-[#1E2E4A] transition-colors"
+            className="cursor-pointer rounded-full border border-[#EAE4D7] bg-white px-4 py-2 text-xs sm:text-sm font-bold text-[#1E2E4A] hover:bg-[#E4F1ED] transition-colors"
           >
-            ✕ Thoát
+            ← Quay lại
           </button>
-          <span className="rounded-full bg-[#E6F3FB] px-3 py-0.5 text-xs font-extrabold text-[#0D6153]">
-            🃏 Flashcard • {index + 1}/{total}
-          </span>
-          <span className="font-mono text-xs">{progress}%</span>
+          <h1 className="text-lg sm:text-2xl font-extrabold text-[#1E2E4A]">
+            Flashcard Đầy Đủ
+          </h1>
         </div>
 
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#EAE4D7]">
-          <div
-            className="h-full rounded-full bg-[#0D6153] transition-all duration-300"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
+        <span className="rounded-full bg-[#E6F3FB] px-3.5 py-1.5 text-xs sm:text-sm font-extrabold text-[#0D6153]">
+          🃏 {cards.length} thẻ
+        </span>
       </div>
 
-      {/* Full single-sided flashcard */}
-      <div className="flex min-h-0 flex-1 flex-col items-center justify-center w-full">
-        <FlashcardStep
-          key={currentCard.id}
-          card={currentCard}
-          onPlay={onPlay}
-          onNext={handleNext}
-        />
+      {/* Compact grid of cards: Kana, Romaji, Nghĩa */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        {cards.map((card) => {
+          const romaji = card.romaji || card.phonetic;
+          return (
+            <div
+              key={card.id}
+              className="flex flex-col justify-between gap-1.5 rounded-[20px] border border-[#EAE4D7] bg-white p-4 transition-colors hover:border-[#0D6153]/40 hover:bg-[#FDF9F0]"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-lg font-extrabold text-[#1E2E4A]">
+                    {card.word}
+                  </p>
+                  {romaji && (
+                    <p className="truncate text-xs font-mono font-semibold text-[#0D6153]">
+                      /{romaji}/
+                    </p>
+                  )}
+                </div>
 
-        {/* Prev / Next quick navigation */}
-        <div className="mt-3 flex items-center justify-center gap-3 text-xs font-bold">
-          <button
-            type="button"
-            onClick={handlePrev}
-            className="cursor-pointer rounded-full border border-[#EAE4D7] bg-white px-4 py-1.5 text-[#1E2E4A] hover:bg-[#E4F1ED] transition-colors"
-          >
-            ← Từ trước
-          </button>
-          <span className="text-[#7F8E8F] hidden sm:inline">
-            Phím ← / → để chuyển nhanh
-          </span>
-          <button
-            type="button"
-            onClick={handleNext}
-            className="cursor-pointer rounded-full border border-[#EAE4D7] bg-white px-4 py-1.5 text-[#1E2E4A] hover:bg-[#E4F1ED] transition-colors"
-          >
-            Từ tiếp →
-          </button>
-        </div>
+                <button
+                  type="button"
+                  onClick={() => onPlay(card.word)}
+                  className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#E6F3FB] text-sm text-[#0D6153] transition-colors hover:bg-[#0D6153] hover:text-white"
+                  title="Nghe phát âm"
+                  aria-label={`Nghe phát âm ${card.word}`}
+                >
+                  🔊
+                </button>
+              </div>
+
+              <p className="mt-1 border-t border-[#EAE4D7]/70 pt-2 text-sm font-semibold text-[#5A6B6C] line-clamp-2">
+                {card.translation}
+              </p>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
