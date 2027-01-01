@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
+import { useState, useMemo, useEffect } from "react";
 import type { Card } from "@/db/schema";
+import { ImageTypingMode } from "./image-typing-mode";
 
 interface LearnedFlashcardModeProps {
   cards: Card[];
@@ -11,20 +12,39 @@ interface LearnedFlashcardModeProps {
 
 /**
  * Chế độ Flashcard Đầy Đủ dạng lưới (grid) nhiều thẻ nhỏ:
- * Mỗi thẻ hiển thị gọn gàng Kana, Romaji, Nghĩa và nút nghe phát âm.
+ * - Mỗi thẻ hiển thị gọn gàng Kana, Romaji, Nghĩa và nút nghe phát âm.
+ * - Có nút luyện "Nhìn hình nhập từ" (chỉ lấy các thẻ có hình ảnh).
  */
 export function LearnedFlashcardMode({
   cards,
   onPlay,
   onExit,
 }: LearnedFlashcardModeProps) {
+  const [showImageTyping, setShowImageTyping] = useState(false);
+
+  const imageCards = useMemo(
+    () => cards.filter((c) => Boolean(c.imageUrl && c.imageUrl.trim())),
+    [cards]
+  );
+
   useEffect(() => {
+    if (showImageTyping) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onExit();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [onExit]);
+  }, [onExit, showImageTyping]);
+
+  if (showImageTyping) {
+    return (
+      <ImageTypingMode
+        cards={imageCards}
+        onPlay={onPlay}
+        onExit={() => setShowImageTyping(false)}
+      />
+    );
+  }
 
   if (cards.length === 0) {
     return (
@@ -60,9 +80,29 @@ export function LearnedFlashcardMode({
           </h1>
         </div>
 
-        <span className="rounded-full bg-[#E6F3FB] px-3.5 py-1.5 text-xs sm:text-sm font-extrabold text-[#0D6153]">
-          🃏 {cards.length} thẻ
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            disabled={imageCards.length === 0}
+            onClick={() => setShowImageTyping(true)}
+            className={`cursor-pointer rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold transition-all ${
+              imageCards.length > 0
+                ? "bg-[#0D6153] text-white hover:bg-[#0A4D42]"
+                : "cursor-not-allowed bg-[#EAE4D7] text-[#7F8E8F]"
+            }`}
+            title={
+              imageCards.length > 0
+                ? "Nhìn hình ảnh và gõ đáp án tiếng Nhật (không giới hạn thời gian)"
+                : "Chưa có thẻ nào có hình ảnh"
+            }
+          >
+            🖼️ Nhìn hình nhập từ ({imageCards.length})
+          </button>
+
+          <span className="rounded-full bg-[#E6F3FB] px-3.5 py-1.5 text-xs sm:text-sm font-extrabold text-[#0D6153]">
+            🃏 {cards.length} thẻ
+          </span>
+        </div>
       </div>
 
       {/* Compact grid of cards: Kana, Romaji, Nghĩa */}
